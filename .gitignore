@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Raw invoice PDFs and downloaded dataset reference
+data/raw/
+dataset_reference/
+
+# Local environment and editor files
+.env
+.env.*
+.vscode/
+.idea/
+
+# Python and operating-system files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# Derived images containing invoice document content
+artifacts/near_duplicate_contact_sheet.png

@@ -1,0 +1,21 @@
+[project]
+name = "cmul8-invoice-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nmc-04", email = "neham2005chauhan@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pillow>=13.0.0",
+    "pymupdf>=2.3",
+    "pypdf>=7.4.2",
+]
+
+[project.scripts]
+cmul8-invoice-ai = "cmul8_invoice_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

@@ -1,0 +1,22 @@
+﻿{
+  "chosen_fields": [
+    "Invoice_number",
+    "Purchase_order",
+    "Invoice_date",
+    "due_date",
+    "amount_due",
+    "total_amount",
+    "total_tax_amount"
+  ],
+  "selection_reason": "All seven fields were selected to evaluate extraction across both high-coverage and low-coverage invoice fields.",
+  "annotation_coverage": {
+    "Invoice_number": 337,
+    "Purchase_order": 85,
+    "Invoice_date": 343,
+    "due_date": 55,
+    "amount_due": 147,
+    "total_amount": 223,
+    "total_tax_amount": 73
+  },
+  "total_documents": 350
+}
