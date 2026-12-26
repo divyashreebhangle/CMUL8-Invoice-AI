@@ -1,0 +1,86 @@
+{
+  "alignment_output_evaluation_only": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\coordinate_alignment\\development_alignment.jsonl",
+  "annotation_dir_evaluation_only": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\dataset_reference\\annotation",
+  "combined_policy": "label-first; no reliable compound label means abstention",
+  "deduplication": "same document, field, page, normalized value, and bbox IoU >= 0.9; repeated after pixel conversion",
+  "evaluation_modes": {
+    "location_aware": "page-aware plus bbox IoU >= 0.1",
+    "page_aware": "normalized equality plus inferred alignment page",
+    "text_only": "normalized equality only"
+  },
+  "field_aliases": {
+    "Invoice_date": [
+      "date of invoice",
+      "invoice date",
+      "invoice dt"
+    ],
+    "Invoice_number": [
+      "invoice number",
+      "invoice no",
+      "invoice #",
+      "invoice id",
+      "inv no",
+      "inv #"
+    ],
+    "Purchase_order": [
+      "purchase order number",
+      "purchase order",
+      "po number",
+      "po no",
+      "po #",
+      "your order number",
+      "customer po",
+      "order number"
+    ],
+    "amount_due": [
+      "amount payable",
+      "balance payable",
+      "amount due",
+      "balance due",
+      "total due"
+    ],
+    "due_date": [
+      "payment due",
+      "due date",
+      "pay by"
+    ],
+    "total_amount": [
+      "grand total",
+      "invoice total",
+      "total amount"
+    ],
+    "total_tax_amount": [
+      "total tax",
+      "tax amount",
+      "sales tax",
+      "vat amount",
+      "gst amount"
+    ]
+  },
+  "generic_aliases_removed": [
+    "date",
+    "total",
+    "due",
+    "tax",
+    "vat",
+    "gst"
+  ],
+  "identifier_policy": "date-like values rejected; short identifiers require label support",
+  "manifest_path": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\split_manifest.json",
+  "manifest_sha256": "0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca",
+  "method_version": "stage4c-v2",
+  "money_policy": "currency/decimal/grouped values only; adjacent two-digit cents are reconstructed when geometry supports it",
+  "schema_version": "cmul8.field_extraction_v2.config.v1",
+  "target_fields": [
+    "Invoice_number",
+    "Purchase_order",
+    "Invoice_date",
+    "due_date",
+    "amount_due",
+    "total_amount",
+    "total_tax_amount"
+  ],
+  "test_ids_processed": 0,
+  "v1_summary": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\field_extraction\\evaluation_summary.json",
+  "word_output": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\word_extraction\\development_words.jsonl"
+}

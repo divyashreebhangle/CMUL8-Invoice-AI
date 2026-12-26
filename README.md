@@ -247,7 +247,128 @@ Alignment quality is geometric IoU against combined PyMuPDF word boxes, not
 field extraction accuracy. Mean best IoU by field remains: `Invoice_number` 0.601837,
 `Purchase_order` 0.522313, `Invoice_date` 0.614102, `due_date` 0.619298,
 `amount_due` 0.493332, `total_amount` 0.539169, and `total_tax_amount` 0.514226.
-No seven-field extraction rules have been implemented.
+No final seven-field extraction engine has been implemented; Stage 4C
+experiments are documented below.
+
+## Stage 4C: development field extraction experiments
+
+Run the development-only field experiments with:
+
+```powershell
+uv run python scripts/run_field_extraction.py
+```
+
+The run uses the existing manifest-controlled development loader and the
+existing word-extraction JSONL. It does not read test PDFs, test annotations,
+or test predictions. Candidate generation is annotation-independent; the
+development annotations are loaded only by the evaluation step.
+The coordinate-informed method uses the existing word-level PDF-point boxes
+and the Stage 4 coordinate convention. The annotation-derived alignment JSONL
+is not consumed for proposal generation, because doing so would leak
+evaluation annotations into extraction.
+
+The modular methods are:
+
+- `keyword_label`: field-specific labels and reasonable synonyms, including a
+  limited visual-OCR correction for common label substitutions.
+- `nearby_spatial`: regex candidates near a matched label on the same line or
+  nearby in page coordinates.
+- `regex`: field-specific date, currency, and identifier patterns.
+- `coordinate_informed`: candidate ranking using word boxes, label distance,
+  same-line evidence, and right-of-label geometry.
+- `combined_rule_based`: deduplicated candidates with provenance and combined
+  evidence scores; multiple candidates are retained when evidence is not
+  decisive.
+
+Dates are normalized to ISO `YYYY-MM-DD` when parseable. Monetary values are
+normalized to a two-decimal decimal string. Other values use case-insensitive
+alphanumeric normalization. Missing or unsupported fields are represented as
+abstentions rather than fabricated values.
+
+Stage 4C outputs are written only under `artifacts/field_extraction/`:
+
+- `development_proposals.jsonl` — combined proposals with unique IDs,
+  one-based pages, 144-DPI rendered-page pixel boxes, dimensions, method,
+  confidence, and evidence.
+- `candidate_results.jsonl` — candidate-level results for every method and
+  target field.
+- `evaluation_summary.json` — development-only per-field and per-method
+  coverage, exact normalized matches, incorrect candidates, missing candidates,
+  precision, recall, and F1.
+- `run_config.json` — method versions, aliases, normalization rules, input
+  paths, and manifest hash.
+- `failures.jsonl` — per-document failures; the completed run has no failures.
+
+The combined-rule development results from the recorded run were:
+
+| Field | Annotated docs | Occurrences | Candidate docs | Exact matches | Incorrect | Missing | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Invoice_number` | 191 | 191 | 200 | 132 | 640 | 59 | 0.170984 | 0.691099 | 0.274143 |
+| `Purchase_order` | 55 | 55 | 200 | 21 | 809 | 34 | 0.025301 | 0.381818 | 0.047458 |
+| `Invoice_date` | 194 | 195 | 154 | 124 | 121 | 71 | 0.506122 | 0.635897 | 0.563636 |
+| `due_date` | 26 | 26 | 139 | 16 | 260 | 10 | 0.057971 | 0.615385 | 0.105960 |
+| `amount_due` | 91 | 91 | 200 | 30 | 834 | 61 | 0.034722 | 0.329670 | 0.062827 |
+| `total_amount` | 125 | 125 | 199 | 39 | 686 | 86 | 0.053793 | 0.312000 | 0.091765 |
+| `total_tax_amount` | 44 | 44 | 200 | 27 | 855 | 17 | 0.030612 | 0.613636 | 0.058315 |
+
+These metrics are candidate/text-experiment metrics, not final production
+accuracy. Candidate coverage measures whether a document produced at least one
+candidate; exact matching is a normalized candidate-to-annotation comparison.
+The high false-candidate counts show that further field-specific ranking,
+layout handling, and human review are required before final extraction or test
+evaluation.
+
+## Stage 4C v2: conservative development-only extraction
+
+Run v2 separately from v1 with:
+
+```powershell
+uv run python scripts/run_field_extraction_v2.py
+```
+
+V2 preserves all v1 source files and artifacts and writes only to
+`artifacts/field_extraction_v2/`. It removes generic standalone aliases,
+prefers the longest non-overlapping compound label, deduplicates candidates
+within methods and after pixel conversion, reconstructs adjacent split currency
+tokens, rejects date-like identifiers and unsupported plain-integer amounts,
+and abstains from combined extraction when no reliable label is present.
+
+V2 reports three evaluation modes:
+
+- `text_only`: exact field-normalized value equality.
+- `page_aware`: exact value plus agreement with the inferred development
+  annotation page from the existing Stage 4B alignment output.
+- `location_aware`: page-aware matching plus value-box IoU of at least 0.10.
+
+Page and location modes are conservative: annotations whose page cannot be
+inferred remain unresolved and are reported separately. Missing annotations do
+not prove that a field is absent.
+
+V2 combined text-only comparison with v1:
+
+| Field | V1 F1 | V2 F1 | Delta | V1 candidates | V2 candidates |
+|---|---:|---:|---:|---:|---:|
+| `Invoice_number` | 0.274143 | 0.230366 | -0.043777 | 772 | 955 |
+| `Purchase_order` | 0.047458 | 0.076800 | +0.029342 | 830 | 570 |
+| `Invoice_date` | 0.563636 | 0.389222 | -0.174414 | 245 | 139 |
+| `due_date` | 0.105960 | 0.204082 | +0.098122 | 276 | 23 |
+| `amount_due` | 0.062827 | 0.265233 | +0.202406 | 864 | 188 |
+| `total_amount` | 0.091765 | 0.117647 | +0.025882 | 725 | 130 |
+| `total_tax_amount` | 0.058315 | 0.086957 | +0.028642 | 882 | 71 |
+
+V2 improved text-only F1 for five fields and reduced candidate volume for six
+fields, but reduced Invoice_number and Invoice_date F1 because the conservative
+label-first policy lowers recall. These are development experiment results,
+not evidence of final extraction quality.
+
+V2 outputs:
+
+- `artifacts/field_extraction_v2/development_proposals.jsonl`
+- `artifacts/field_extraction_v2/candidate_results.jsonl`
+- `artifacts/field_extraction_v2/evaluation_summary.json`
+- `artifacts/field_extraction_v2/comparison_v1_v2.json`
+- `artifacts/field_extraction_v2/run_config.json`
+- `artifacts/field_extraction_v2/failures.jsonl`
 
 ## Project Structure
 - `artifacts/` — dataset metadata, split manifest and analysis reports

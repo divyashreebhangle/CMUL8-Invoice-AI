@@ -454,3 +454,176 @@ The frozen manifest SHA-256 remains
 No test PDFs or annotations were accessed, and no seven-field extraction rules
 were implemented.
 
+## Milestone 11 — Stage 4C Development Field Extraction Experiments
+
+Date: 26 December 2026
+
+### Scope and data protection
+
+- Added `src/cmul8_invoice_ai/field_extraction.py` and
+  `scripts/run_field_extraction.py`.
+- The experiment calls the existing manifest-controlled development loader and
+  processes only the 200 development IDs.
+- Existing OCR baseline, word-extraction, and coordinate-alignment code and
+  artifacts were not overwritten.
+- Development annotations are loaded only after proposal generation for
+  evaluation. They are not used to create candidate proposals. No test PDFs,
+  annotations, or predictions are accessed.
+
+### Methods implemented
+
+- `keyword_label` uses field-specific labels and synonyms. A limited visual
+  OCR normalization is applied only to labels (`1/i`, `0/o`, `5/s`, and
+  `8/b`), not to candidate values.
+- `nearby_spatial` selects regex candidates to the right of or close to a
+  matched label using PDF-point word geometry.
+- `regex` searches page lines using date, monetary, and identifier patterns.
+- `coordinate_informed` ranks candidates by label distance, same-line evidence,
+  and right-of-label geometry.
+- `combined_rule_based` deduplicates candidates, retains provenance from the
+  independent methods, and abstains when no supported candidate exists. It
+  retains multiple candidates rather than inventing a unique answer.
+- Candidate boxes are derived from actual PyMuPDF word boxes and converted to
+  deterministic 144-DPI rendered-page pixel coordinates. No raster images are
+  stored by this experiment. The output uses one-based page numbers and
+  records the derived rendered dimensions and coordinate space.
+- The prior coordinate-alignment JSONL was not used to generate candidates,
+  because it contains annotation-derived boxes and page evidence. It remains a
+  development-only alignment/evaluation artifact; using it for proposal
+  generation would violate the annotation-only-for-evaluation restriction.
+- Dates and monetary values have field-specific normalization; identifiers use
+  case-insensitive alphanumeric normalization.
+
+### Commands and actual results
+
+```powershell
+uv run python -m unittest discover -s tests -v
+uv run python scripts/run_field_extraction.py
+```
+
+The Stage 4C run completed 200/200 development documents and represented 330
+pages. It produced 0 failed documents, processed 0 test IDs, and ran in
+62.271357 seconds. The complete test suite after implementation passed 32 tests
+with `OK` (8 new Stage 4C tests plus the existing project tests).
+
+The combined-rule per-field metrics are recorded in
+`artifacts/field_extraction/evaluation_summary.json` and were:
+
+| Field | Annotation occurrences | Candidate occurrences | Exact matches | Incorrect | Missing | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Invoice_number` | 191 | 772 | 132 | 640 | 59 | 0.170984 | 0.691099 | 0.274143 |
+| `Purchase_order` | 55 | 830 | 21 | 809 | 34 | 0.025301 | 0.381818 | 0.047458 |
+| `Invoice_date` | 195 | 245 | 124 | 121 | 71 | 0.506122 | 0.635897 | 0.563636 |
+| `due_date` | 26 | 276 | 16 | 260 | 10 | 0.057971 | 0.615385 | 0.105960 |
+| `amount_due` | 91 | 864 | 30 | 834 | 61 | 0.034722 | 0.329670 | 0.062827 |
+| `total_amount` | 125 | 725 | 39 | 686 | 86 | 0.053793 | 0.312000 | 0.091765 |
+| `total_tax_amount` | 44 | 882 | 27 | 855 | 17 | 0.030612 | 0.613636 | 0.058315 |
+
+Candidate coverage and exact normalized matching are intentionally reported
+separately from accuracy. The experiment produced many false candidates,
+particularly for generic monetary and identifier patterns. This is an
+expected baseline limitation and indicates that next work should improve
+label matching, field-specific candidate ranking, date/OCR repair, and
+abstention thresholds before any final model or test evaluation.
+
+### Outputs
+
+- `artifacts/field_extraction/development_proposals.jsonl`
+- `artifacts/field_extraction/candidate_results.jsonl`
+- `artifacts/field_extraction/evaluation_summary.json`
+- `artifacts/field_extraction/run_config.json`
+- `artifacts/field_extraction/failures.jsonl`
+
+The manifest SHA-256 remained
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+No test data was accessed, and no commit or push was performed.
+
+## Milestone 12 — Stage 4C v2 Improved Development-Only Extraction
+
+Date: 26 December 2026
+
+### Scope and preservation
+
+- Added `src/cmul8_invoice_ai/field_extraction_v2.py`,
+  `scripts/run_field_extraction_v2.py`, and
+  `tests/test_field_extraction_v2.py`.
+- Stage 4C v1 source files and outputs were retained unchanged. V2 writes only
+  under `artifacts/field_extraction_v2/`.
+- V2 uses only the validated 200-document development partition. The existing
+  alignment JSONL is used only to evaluate page/location evidence, not to
+  generate proposals, because it contains annotation-derived coordinates.
+
+### V2 implementation decisions
+
+- Compound aliases replace generic standalone `date`, `total`, `due`, `tax`,
+  `vat`, and `gst` aliases. Overlapping aliases are resolved by preferring the
+  longest non-overlapping match.
+- Each method deduplicates by document, field, page, normalized value, and
+  spatial IoU. Candidates are deduplicated again after conversion to integer
+  page-image pixels. The combined method retains at most the five highest
+  evidence-ranked label-supported candidates per document and field.
+- Combined extraction is label-first. If no reliable compound label is found,
+  it abstains even when global regex candidates exist.
+- Identifier candidates reject date-like strings and unlabelled short values.
+  Monetary candidates require currency, decimal, grouping, or reconstructed
+  split-currency evidence; unsupported plain integers are rejected.
+- Adjacent currency tokens such as `$15,726` and `56` are reconstructed as
+  `$15,726.56` when same-line geometry supports a cents suffix.
+- Text-only matching is retained. Page-aware matching additionally requires
+  the inferred Stage 4B page, and location-aware matching additionally requires
+  value-box IoU >= 0.10. All modes use one-to-one maximum matching.
+- Candidate coverage is reported over all 200 documents and separately over
+  documents containing an annotation. Annotation absence is not described as
+  confirmed field absence.
+
+### Commands and actual results
+
+```powershell
+uv run python -m unittest discover -s tests -v
+uv run python scripts/run_field_extraction_v2.py
+```
+
+The actual v2 execution used the equivalent local virtual-environment commands:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts\run_field_extraction_v2.py
+```
+
+V2 processed 200/200 development documents and 330 pages, with zero failures
+and zero test IDs. Runtime was 26.348657 seconds. The combined method emitted
+2,076 proposals across the seven fields; the candidate-level output retains all
+five method streams and the combined stream.
+
+The complete automated suite passed 42 tests with `OK`, including 10 new v2
+tests. The v2 failure log is empty, all 200 proposal and candidate records are
+present, all 2,076 proposals have non-null candidate values and valid boxes,
+and no test IDs occur in v2 outputs.
+
+The full text-only v1/v2 comparison is stored in
+`artifacts/field_extraction_v2/comparison_v1_v2.json`. V2 F1 improved for
+`Purchase_order`, `due_date`, `amount_due`, `total_amount`, and
+`total_tax_amount`; it decreased for `Invoice_number` and `Invoice_date`.
+Therefore v2 is more conservative and reduces unsupported candidates, but it
+is not uniformly more accurate.
+
+The page/location evaluation reports unresolved annotation pages explicitly.
+For the combined method, page-known versus unresolved annotation occurrences
+are available per field in `evaluation_summary.json`; page-aware and
+location-aware scores are not ground truth because Stage 4B page mappings are
+evidence-based inferences.
+
+### V2 outputs
+
+- `artifacts/field_extraction_v2/development_proposals.jsonl`
+- `artifacts/field_extraction_v2/candidate_results.jsonl`
+- `artifacts/field_extraction_v2/evaluation_summary.json`
+- `artifacts/field_extraction_v2/comparison_v1_v2.json`
+- `artifacts/field_extraction_v2/run_config.json`
+- `artifacts/field_extraction_v2/failures.jsonl`
+
+The frozen manifest SHA-256 remains
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+No test PDFs, annotations, or predictions were accessed, and no commit or push
+was performed.
+

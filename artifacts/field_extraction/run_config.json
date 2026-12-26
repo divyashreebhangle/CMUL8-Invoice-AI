@@ -1,0 +1,81 @@
+{
+  "amount_normalization": "Decimal currency value with commas/currency symbols removed and two decimals",
+  "annotation_dir_evaluation_only": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\dataset_reference\\annotation",
+  "date_normalization": "ISO YYYY-MM-DD with two-digit years mapped 69-99 to 19xx and 00-68 to 20xx",
+  "field_aliases": {
+    "Invoice_date": [
+      "invoice date",
+      "date of invoice",
+      "invoice dt",
+      "date"
+    ],
+    "Invoice_number": [
+      "invoice number",
+      "invoice no",
+      "invoice #",
+      "invoice id",
+      "inv no",
+      "inv #"
+    ],
+    "Purchase_order": [
+      "purchase order",
+      "purchase order number",
+      "po number",
+      "po no",
+      "po #",
+      "your order number",
+      "customer po",
+      "order number"
+    ],
+    "amount_due": [
+      "amount due",
+      "total due",
+      "balance due",
+      "amount payable",
+      "balance payable"
+    ],
+    "due_date": [
+      "due date",
+      "payment due",
+      "pay by",
+      "due"
+    ],
+    "total_amount": [
+      "total amount",
+      "invoice total",
+      "grand total",
+      "total"
+    ],
+    "total_tax_amount": [
+      "total tax",
+      "tax amount",
+      "sales tax",
+      "vat",
+      "gst",
+      "tax"
+    ]
+  },
+  "manifest_path": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\split_manifest.json",
+  "manifest_sha256": "0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca",
+  "method_version": "stage4c-v1",
+  "methods": [
+    "keyword_label",
+    "nearby_spatial",
+    "regex",
+    "coordinate_informed",
+    "combined_rule_based"
+  ],
+  "proposal_coordinate_space": "PDF-point word boxes converted to rendered_pdf_144dpi pixels",
+  "schema_version": "cmul8.field_extraction.config.v1",
+  "target_fields": [
+    "Invoice_number",
+    "Purchase_order",
+    "Invoice_date",
+    "due_date",
+    "amount_due",
+    "total_amount",
+    "total_tax_amount"
+  ],
+  "test_ids_processed": 0,
+  "word_output": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\word_extraction\\development_words.jsonl"
+}

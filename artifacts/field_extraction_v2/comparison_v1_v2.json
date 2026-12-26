@@ -1,0 +1,1258 @@
+{
+  "fields": {
+    "Invoice_date": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.415,
+            "candidate_occurrences": -106.0,
+            "documents_with_candidates": -83.0,
+            "exact_normalized_matches": -59.0,
+            "f1": -0.174414,
+            "incorrect_candidates": -47.0,
+            "missing_candidates": 59.0,
+            "precision": -0.038496,
+            "recall": -0.302564
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.77,
+            "candidate_occurrences": 245,
+            "documents_with_candidates": 154,
+            "exact_normalized_matches": 124,
+            "f1": 0.563636,
+            "incorrect_candidates": 121,
+            "missing_candidates": 71,
+            "precision": 0.506122,
+            "recall": 0.635897
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.355,
+            "candidate_occurrences": 139,
+            "documents_with_candidates": 71,
+            "exact_normalized_matches": 65,
+            "f1": 0.389222,
+            "incorrect_candidates": 74,
+            "missing_candidates": 130,
+            "precision": 0.467626,
+            "recall": 0.333333
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.415,
+            "candidate_occurrences": -250.0,
+            "documents_with_candidates": -83.0,
+            "exact_normalized_matches": -63.0,
+            "f1": -0.052315,
+            "incorrect_candidates": -187.0,
+            "missing_candidates": 63.0,
+            "precision": 0.119759,
+            "recall": -0.323077
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.77,
+            "candidate_occurrences": 397,
+            "documents_with_candidates": 154,
+            "exact_normalized_matches": 128,
+            "f1": 0.432432,
+            "incorrect_candidates": 269,
+            "missing_candidates": 67,
+            "precision": 0.322418,
+            "recall": 0.65641
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.355,
+            "candidate_occurrences": 147,
+            "documents_with_candidates": 71,
+            "exact_normalized_matches": 65,
+            "f1": 0.380117,
+            "incorrect_candidates": 82,
+            "missing_candidates": 130,
+            "precision": 0.442177,
+            "recall": 0.333333
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.27,
+            "candidate_occurrences": -219.0,
+            "documents_with_candidates": -54.0,
+            "exact_normalized_matches": -42.0,
+            "f1": -0.012469,
+            "incorrect_candidates": -177.0,
+            "missing_candidates": 42.0,
+            "precision": 0.372131,
+            "recall": -0.215384
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.52,
+            "candidate_occurrences": 288,
+            "documents_with_candidates": 104,
+            "exact_normalized_matches": 89,
+            "f1": 0.36853,
+            "incorrect_candidates": 199,
+            "missing_candidates": 106,
+            "precision": 0.309028,
+            "recall": 0.45641
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.25,
+            "candidate_occurrences": 69,
+            "documents_with_candidates": 50,
+            "exact_normalized_matches": 47,
+            "f1": 0.356061,
+            "incorrect_candidates": 22,
+            "missing_candidates": 148,
+            "precision": 0.681159,
+            "recall": 0.241026
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.27,
+            "candidate_occurrences": -226.0,
+            "documents_with_candidates": -54.0,
+            "exact_normalized_matches": -42.0,
+            "f1": -0.008995,
+            "incorrect_candidates": -184.0,
+            "missing_candidates": 42.0,
+            "precision": 0.35412,
+            "recall": -0.215384
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.52,
+            "candidate_occurrences": 298,
+            "documents_with_candidates": 104,
+            "exact_normalized_matches": 89,
+            "f1": 0.361055,
+            "incorrect_candidates": 209,
+            "missing_candidates": 106,
+            "precision": 0.298658,
+            "recall": 0.45641
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.25,
+            "candidate_occurrences": 72,
+            "documents_with_candidates": 50,
+            "exact_normalized_matches": 47,
+            "f1": 0.35206,
+            "incorrect_candidates": 25,
+            "missing_candidates": 148,
+            "precision": 0.652778,
+            "recall": 0.241026
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": 0.0,
+            "candidate_occurrences": 0.0,
+            "documents_with_candidates": 0.0,
+            "exact_normalized_matches": 0.0,
+            "f1": 0.0,
+            "incorrect_candidates": 0.0,
+            "missing_candidates": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.785,
+            "candidate_occurrences": 448,
+            "documents_with_candidates": 157,
+            "exact_normalized_matches": 130,
+            "f1": 0.404355,
+            "incorrect_candidates": 318,
+            "missing_candidates": 65,
+            "precision": 0.290179,
+            "recall": 0.666667
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.785,
+            "candidate_occurrences": 448,
+            "documents_with_candidates": 157,
+            "exact_normalized_matches": 130,
+            "f1": 0.404355,
+            "incorrect_candidates": 318,
+            "missing_candidates": 65,
+            "precision": 0.290179,
+            "recall": 0.666667
+          }
+        }
+      }
+    },
+    "Invoice_number": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.045,
+            "candidate_occurrences": 183.0,
+            "documents_with_candidates": -9.0,
+            "exact_normalized_matches": 0.0,
+            "f1": -0.043777,
+            "incorrect_candidates": 183.0,
+            "missing_candidates": 0.0,
+            "precision": -0.032764,
+            "recall": 0.0
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 772,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 132,
+            "f1": 0.274143,
+            "incorrect_candidates": 640,
+            "missing_candidates": 59,
+            "precision": 0.170984,
+            "recall": 0.691099
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.955,
+            "candidate_occurrences": 955,
+            "documents_with_candidates": 191,
+            "exact_normalized_matches": 132,
+            "f1": 0.230366,
+            "incorrect_candidates": 823,
+            "missing_candidates": 59,
+            "precision": 0.13822,
+            "recall": 0.691099
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.045,
+            "candidate_occurrences": -390.0,
+            "documents_with_candidates": -9.0,
+            "exact_normalized_matches": -8.0,
+            "f1": 0.032991,
+            "incorrect_candidates": -382.0,
+            "missing_candidates": 8.0,
+            "precision": 0.021981,
+            "recall": -0.041885
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 1639,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 149,
+            "f1": 0.162842,
+            "incorrect_candidates": 1490,
+            "missing_candidates": 42,
+            "precision": 0.090909,
+            "recall": 0.780105
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.955,
+            "candidate_occurrences": 1249,
+            "documents_with_candidates": 191,
+            "exact_normalized_matches": 141,
+            "f1": 0.195833,
+            "incorrect_candidates": 1108,
+            "missing_candidates": 50,
+            "precision": 0.11289,
+            "recall": 0.73822
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.025,
+            "candidate_occurrences": -820.0,
+            "documents_with_candidates": -5.0,
+            "exact_normalized_matches": -10.0,
+            "f1": 0.140017,
+            "incorrect_candidates": -810.0,
+            "missing_candidates": 10.0,
+            "precision": 0.108721,
+            "recall": -0.052356
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.87,
+            "candidate_occurrences": 1390,
+            "documents_with_candidates": 174,
+            "exact_normalized_matches": 122,
+            "f1": 0.154333,
+            "incorrect_candidates": 1268,
+            "missing_candidates": 69,
+            "precision": 0.08777,
+            "recall": 0.638743
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.845,
+            "candidate_occurrences": 570,
+            "documents_with_candidates": 169,
+            "exact_normalized_matches": 112,
+            "f1": 0.29435,
+            "incorrect_candidates": 458,
+            "missing_candidates": 79,
+            "precision": 0.196491,
+            "recall": 0.586387
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.015,
+            "candidate_occurrences": -1126.0,
+            "documents_with_candidates": -3.0,
+            "exact_normalized_matches": -8.0,
+            "f1": 0.108972,
+            "incorrect_candidates": -1118.0,
+            "missing_candidates": 8.0,
+            "precision": 0.073785,
+            "recall": -0.041884
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.895,
+            "candidate_occurrences": 1991,
+            "documents_with_candidates": 179,
+            "exact_normalized_matches": 127,
+            "f1": 0.116407,
+            "incorrect_candidates": 1864,
+            "missing_candidates": 64,
+            "precision": 0.063787,
+            "recall": 0.664921
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.88,
+            "candidate_occurrences": 865,
+            "documents_with_candidates": 176,
+            "exact_normalized_matches": 119,
+            "f1": 0.225379,
+            "incorrect_candidates": 746,
+            "missing_candidates": 72,
+            "precision": 0.137572,
+            "recall": 0.623037
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": 0.0,
+            "candidate_occurrences": -6593.0,
+            "documents_with_candidates": 0.0,
+            "exact_normalized_matches": -7.0,
+            "f1": 0.01175,
+            "incorrect_candidates": -6586.0,
+            "missing_candidates": 7.0,
+            "precision": 0.006071,
+            "recall": -0.036649
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 16220,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 161,
+            "f1": 0.019621,
+            "incorrect_candidates": 16059,
+            "missing_candidates": 30,
+            "precision": 0.009926,
+            "recall": 0.842932
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 9627,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 154,
+            "f1": 0.031371,
+            "incorrect_candidates": 9473,
+            "missing_candidates": 37,
+            "precision": 0.015997,
+            "recall": 0.806283
+          }
+        }
+      }
+    },
+    "Purchase_order": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.43,
+            "candidate_occurrences": -260.0,
+            "documents_with_candidates": -86.0,
+            "exact_normalized_matches": 3.0,
+            "f1": 0.029342,
+            "incorrect_candidates": -263.0,
+            "missing_candidates": -3.0,
+            "precision": 0.016804,
+            "recall": 0.054546
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 830,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 21,
+            "f1": 0.047458,
+            "incorrect_candidates": 809,
+            "missing_candidates": 34,
+            "precision": 0.025301,
+            "recall": 0.381818
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.57,
+            "candidate_occurrences": 570,
+            "documents_with_candidates": 114,
+            "exact_normalized_matches": 24,
+            "f1": 0.0768,
+            "incorrect_candidates": 546,
+            "missing_candidates": 31,
+            "precision": 0.042105,
+            "recall": 0.436364
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.43,
+            "candidate_occurrences": -949.0,
+            "documents_with_candidates": -86.0,
+            "exact_normalized_matches": -1.0,
+            "f1": 0.034914,
+            "incorrect_candidates": -948.0,
+            "missing_candidates": 1.0,
+            "precision": 0.01953,
+            "recall": -0.018181
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 1639,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 25,
+            "f1": 0.029516,
+            "incorrect_candidates": 1614,
+            "missing_candidates": 30,
+            "precision": 0.015253,
+            "recall": 0.454545
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.57,
+            "candidate_occurrences": 690,
+            "documents_with_candidates": 114,
+            "exact_normalized_matches": 24,
+            "f1": 0.06443,
+            "incorrect_candidates": 666,
+            "missing_candidates": 31,
+            "precision": 0.034783,
+            "recall": 0.436364
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.035,
+            "candidate_occurrences": -210.0,
+            "documents_with_candidates": -7.0,
+            "exact_normalized_matches": -1.0,
+            "f1": 0.04246,
+            "incorrect_candidates": -209.0,
+            "missing_candidates": 1.0,
+            "precision": 0.028414,
+            "recall": -0.018182
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.5,
+            "candidate_occurrences": 500,
+            "documents_with_candidates": 100,
+            "exact_normalized_matches": 22,
+            "f1": 0.079279,
+            "incorrect_candidates": 478,
+            "missing_candidates": 33,
+            "precision": 0.044,
+            "recall": 0.4
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.465,
+            "candidate_occurrences": 290,
+            "documents_with_candidates": 93,
+            "exact_normalized_matches": 21,
+            "f1": 0.121739,
+            "incorrect_candidates": 269,
+            "missing_candidates": 34,
+            "precision": 0.072414,
+            "recall": 0.381818
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.015,
+            "candidate_occurrences": -331.0,
+            "documents_with_candidates": -3.0,
+            "exact_normalized_matches": -1.0,
+            "f1": 0.030638,
+            "incorrect_candidates": -330.0,
+            "missing_candidates": 1.0,
+            "precision": 0.018566,
+            "recall": -0.018182
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.555,
+            "candidate_occurrences": 780,
+            "documents_with_candidates": 111,
+            "exact_normalized_matches": 22,
+            "f1": 0.052695,
+            "incorrect_candidates": 758,
+            "missing_candidates": 33,
+            "precision": 0.028205,
+            "recall": 0.4
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.54,
+            "candidate_occurrences": 449,
+            "documents_with_candidates": 108,
+            "exact_normalized_matches": 21,
+            "f1": 0.083333,
+            "incorrect_candidates": 428,
+            "missing_candidates": 34,
+            "precision": 0.046771,
+            "recall": 0.381818
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": 0.0,
+            "candidate_occurrences": -8808.0,
+            "documents_with_candidates": 0.0,
+            "exact_normalized_matches": -1.0,
+            "f1": 0.004081,
+            "incorrect_candidates": -8807.0,
+            "missing_candidates": 1.0,
+            "precision": 0.002063,
+            "recall": -0.018182
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 16220,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 30,
+            "f1": 0.003687,
+            "incorrect_candidates": 16190,
+            "missing_candidates": 25,
+            "precision": 0.00185,
+            "recall": 0.545455
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 7412,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 29,
+            "f1": 0.007768,
+            "incorrect_candidates": 7383,
+            "missing_candidates": 26,
+            "precision": 0.003913,
+            "recall": 0.527273
+          }
+        }
+      }
+    },
+    "amount_due": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.72,
+            "candidate_occurrences": -676.0,
+            "documents_with_candidates": -144.0,
+            "exact_normalized_matches": 7.0,
+            "f1": 0.202406,
+            "incorrect_candidates": -683.0,
+            "missing_candidates": -7.0,
+            "precision": 0.162087,
+            "recall": 0.076923
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 864,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 30,
+            "f1": 0.062827,
+            "incorrect_candidates": 834,
+            "missing_candidates": 61,
+            "precision": 0.034722,
+            "recall": 0.32967
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.28,
+            "candidate_occurrences": 188,
+            "documents_with_candidates": 56,
+            "exact_normalized_matches": 37,
+            "f1": 0.265233,
+            "incorrect_candidates": 151,
+            "missing_candidates": 54,
+            "precision": 0.196809,
+            "recall": 0.406593
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.72,
+            "candidate_occurrences": -1383.0,
+            "documents_with_candidates": -144.0,
+            "exact_normalized_matches": 11.0,
+            "f1": 0.195218,
+            "incorrect_candidates": -1394.0,
+            "missing_candidates": -11.0,
+            "precision": 0.140069,
+            "recall": 0.120879
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 1620,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 26,
+            "f1": 0.030392,
+            "incorrect_candidates": 1594,
+            "missing_candidates": 65,
+            "precision": 0.016049,
+            "recall": 0.285714
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.28,
+            "candidate_occurrences": 237,
+            "documents_with_candidates": 56,
+            "exact_normalized_matches": 37,
+            "f1": 0.22561,
+            "incorrect_candidates": 200,
+            "missing_candidates": 54,
+            "precision": 0.156118,
+            "recall": 0.406593
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.05,
+            "candidate_occurrences": -76.0,
+            "documents_with_candidates": -10.0,
+            "exact_normalized_matches": 5.0,
+            "f1": 0.213632,
+            "incorrect_candidates": -81.0,
+            "missing_candidates": -5.0,
+            "precision": 0.474341,
+            "recall": 0.054945
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.23,
+            "candidate_occurrences": 122,
+            "documents_with_candidates": 46,
+            "exact_normalized_matches": 27,
+            "f1": 0.253521,
+            "incorrect_candidates": 95,
+            "missing_candidates": 64,
+            "precision": 0.221311,
+            "recall": 0.296703
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.18,
+            "candidate_occurrences": 46,
+            "documents_with_candidates": 36,
+            "exact_normalized_matches": 32,
+            "f1": 0.467153,
+            "incorrect_candidates": 14,
+            "missing_candidates": 59,
+            "precision": 0.695652,
+            "recall": 0.351648
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.07,
+            "candidate_occurrences": -121.0,
+            "documents_with_candidates": -14.0,
+            "exact_normalized_matches": 7.0,
+            "f1": 0.242165,
+            "incorrect_candidates": -128.0,
+            "missing_candidates": -7.0,
+            "precision": 0.403484,
+            "recall": 0.076923
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.25,
+            "candidate_occurrences": 180,
+            "documents_with_candidates": 50,
+            "exact_normalized_matches": 25,
+            "f1": 0.184502,
+            "incorrect_candidates": 155,
+            "missing_candidates": 66,
+            "precision": 0.138889,
+            "recall": 0.274725
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.18,
+            "candidate_occurrences": 59,
+            "documents_with_candidates": 36,
+            "exact_normalized_matches": 32,
+            "f1": 0.426667,
+            "incorrect_candidates": 27,
+            "missing_candidates": 59,
+            "precision": 0.542373,
+            "recall": 0.351648
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.06,
+            "candidate_occurrences": -11470.0,
+            "documents_with_candidates": -12.0,
+            "exact_normalized_matches": 5.0,
+            "f1": 0.031975,
+            "incorrect_candidates": -11475.0,
+            "missing_candidates": -5.0,
+            "precision": 0.016651,
+            "recall": 0.054945
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 14029,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 46,
+            "f1": 0.006516,
+            "incorrect_candidates": 13983,
+            "missing_candidates": 45,
+            "precision": 0.003279,
+            "recall": 0.505495
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.94,
+            "candidate_occurrences": 2559,
+            "documents_with_candidates": 188,
+            "exact_normalized_matches": 51,
+            "f1": 0.038491,
+            "incorrect_candidates": 2508,
+            "missing_candidates": 40,
+            "precision": 0.01993,
+            "recall": 0.56044
+          }
+        }
+      }
+    },
+    "due_date": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.64,
+            "candidate_occurrences": -253.0,
+            "documents_with_candidates": -128.0,
+            "exact_normalized_matches": -11.0,
+            "f1": 0.098122,
+            "incorrect_candidates": -242.0,
+            "missing_candidates": 11.0,
+            "precision": 0.15942,
+            "recall": -0.423077
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.695,
+            "candidate_occurrences": 276,
+            "documents_with_candidates": 139,
+            "exact_normalized_matches": 16,
+            "f1": 0.10596,
+            "incorrect_candidates": 260,
+            "missing_candidates": 10,
+            "precision": 0.057971,
+            "recall": 0.615385
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.055,
+            "candidate_occurrences": 23,
+            "documents_with_candidates": 11,
+            "exact_normalized_matches": 5,
+            "f1": 0.204082,
+            "incorrect_candidates": 18,
+            "missing_candidates": 21,
+            "precision": 0.217391,
+            "recall": 0.192308
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.64,
+            "candidate_occurrences": -350.0,
+            "documents_with_candidates": -128.0,
+            "exact_normalized_matches": -10.0,
+            "f1": 0.131902,
+            "incorrect_candidates": -340.0,
+            "missing_candidates": 10.0,
+            "precision": 0.151553,
+            "recall": -0.384616
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.695,
+            "candidate_occurrences": 381,
+            "documents_with_candidates": 139,
+            "exact_normalized_matches": 16,
+            "f1": 0.078624,
+            "incorrect_candidates": 365,
+            "missing_candidates": 10,
+            "precision": 0.041995,
+            "recall": 0.615385
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.055,
+            "candidate_occurrences": 31,
+            "documents_with_candidates": 11,
+            "exact_normalized_matches": 6,
+            "f1": 0.210526,
+            "incorrect_candidates": 25,
+            "missing_candidates": 20,
+            "precision": 0.193548,
+            "recall": 0.230769
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.035,
+            "candidate_occurrences": -42.0,
+            "documents_with_candidates": -7.0,
+            "exact_normalized_matches": -3.0,
+            "f1": 0.080488,
+            "incorrect_candidates": -39.0,
+            "missing_candidates": 3.0,
+            "precision": 0.267857,
+            "recall": -0.115385
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.065,
+            "candidate_occurrences": 56,
+            "documents_with_candidates": 13,
+            "exact_normalized_matches": 9,
+            "f1": 0.219512,
+            "incorrect_candidates": 47,
+            "missing_candidates": 17,
+            "precision": 0.160714,
+            "recall": 0.346154
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.03,
+            "candidate_occurrences": 14,
+            "documents_with_candidates": 6,
+            "exact_normalized_matches": 6,
+            "f1": 0.3,
+            "incorrect_candidates": 8,
+            "missing_candidates": 20,
+            "precision": 0.428571,
+            "recall": 0.230769
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.07,
+            "candidate_occurrences": -51.0,
+            "documents_with_candidates": -14.0,
+            "exact_normalized_matches": -3.0,
+            "f1": 0.097031,
+            "incorrect_candidates": -48.0,
+            "missing_candidates": 3.0,
+            "precision": 0.263636,
+            "recall": -0.115385
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.105,
+            "candidate_occurrences": 66,
+            "documents_with_candidates": 21,
+            "exact_normalized_matches": 9,
+            "f1": 0.195652,
+            "incorrect_candidates": 57,
+            "missing_candidates": 17,
+            "precision": 0.136364,
+            "recall": 0.346154
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.035,
+            "candidate_occurrences": 15,
+            "documents_with_candidates": 7,
+            "exact_normalized_matches": 6,
+            "f1": 0.292683,
+            "incorrect_candidates": 9,
+            "missing_candidates": 20,
+            "precision": 0.4,
+            "recall": 0.230769
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": 0.0,
+            "candidate_occurrences": 0.0,
+            "documents_with_candidates": 0.0,
+            "exact_normalized_matches": 0.0,
+            "f1": 0.0,
+            "incorrect_candidates": 0.0,
+            "missing_candidates": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.785,
+            "candidate_occurrences": 448,
+            "documents_with_candidates": 157,
+            "exact_normalized_matches": 17,
+            "f1": 0.07173,
+            "incorrect_candidates": 431,
+            "missing_candidates": 9,
+            "precision": 0.037946,
+            "recall": 0.653846
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.785,
+            "candidate_occurrences": 448,
+            "documents_with_candidates": 157,
+            "exact_normalized_matches": 17,
+            "f1": 0.07173,
+            "incorrect_candidates": 431,
+            "missing_candidates": 9,
+            "precision": 0.037946,
+            "recall": 0.653846
+          }
+        }
+      }
+    },
+    "total_amount": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.83,
+            "candidate_occurrences": -595.0,
+            "documents_with_candidates": -166.0,
+            "exact_normalized_matches": -24.0,
+            "f1": 0.025882,
+            "incorrect_candidates": -571.0,
+            "missing_candidates": 24.0,
+            "precision": 0.061592,
+            "recall": -0.192
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.995,
+            "candidate_occurrences": 725,
+            "documents_with_candidates": 199,
+            "exact_normalized_matches": 39,
+            "f1": 0.091765,
+            "incorrect_candidates": 686,
+            "missing_candidates": 86,
+            "precision": 0.053793,
+            "recall": 0.312
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.165,
+            "candidate_occurrences": 130,
+            "documents_with_candidates": 33,
+            "exact_normalized_matches": 15,
+            "f1": 0.117647,
+            "incorrect_candidates": 115,
+            "missing_candidates": 110,
+            "precision": 0.115385,
+            "recall": 0.12
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.83,
+            "candidate_occurrences": -1468.0,
+            "documents_with_candidates": -166.0,
+            "exact_normalized_matches": -26.0,
+            "f1": 0.062417,
+            "incorrect_candidates": -1442.0,
+            "missing_candidates": 26.0,
+            "precision": 0.075315,
+            "recall": -0.208
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.995,
+            "candidate_occurrences": 1617,
+            "documents_with_candidates": 199,
+            "exact_normalized_matches": 41,
+            "f1": 0.047072,
+            "incorrect_candidates": 1576,
+            "missing_candidates": 84,
+            "precision": 0.025356,
+            "recall": 0.328
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.165,
+            "candidate_occurrences": 149,
+            "documents_with_candidates": 33,
+            "exact_normalized_matches": 15,
+            "f1": 0.109489,
+            "incorrect_candidates": 134,
+            "missing_candidates": 110,
+            "precision": 0.100671,
+            "recall": 0.12
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.49,
+            "candidate_occurrences": -575.0,
+            "documents_with_candidates": -98.0,
+            "exact_normalized_matches": -27.0,
+            "f1": 0.010115,
+            "incorrect_candidates": -548.0,
+            "missing_candidates": 27.0,
+            "precision": 0.261667,
+            "recall": -0.216
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.59,
+            "candidate_occurrences": 600,
+            "documents_with_candidates": 118,
+            "exact_normalized_matches": 35,
+            "f1": 0.096552,
+            "incorrect_candidates": 565,
+            "missing_candidates": 90,
+            "precision": 0.058333,
+            "recall": 0.28
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.1,
+            "candidate_occurrences": 25,
+            "documents_with_candidates": 20,
+            "exact_normalized_matches": 8,
+            "f1": 0.106667,
+            "incorrect_candidates": 17,
+            "missing_candidates": 117,
+            "precision": 0.32,
+            "recall": 0.064
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.535,
+            "candidate_occurrences": -874.0,
+            "documents_with_candidates": -107.0,
+            "exact_normalized_matches": -28.0,
+            "f1": 0.033255,
+            "incorrect_candidates": -846.0,
+            "missing_candidates": 28.0,
+            "precision": 0.226844,
+            "recall": -0.224
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.645,
+            "candidate_occurrences": 904,
+            "documents_with_candidates": 129,
+            "exact_normalized_matches": 36,
+            "f1": 0.069971,
+            "incorrect_candidates": 868,
+            "missing_candidates": 89,
+            "precision": 0.039823,
+            "recall": 0.288
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.11,
+            "candidate_occurrences": 30,
+            "documents_with_candidates": 22,
+            "exact_normalized_matches": 8,
+            "f1": 0.103226,
+            "incorrect_candidates": 22,
+            "missing_candidates": 117,
+            "precision": 0.266667,
+            "recall": 0.064
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.06,
+            "candidate_occurrences": -11470.0,
+            "documents_with_candidates": -12.0,
+            "exact_normalized_matches": 18.0,
+            "f1": 0.050852,
+            "incorrect_candidates": -11488.0,
+            "missing_candidates": -18.0,
+            "precision": 0.026843,
+            "recall": 0.144
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 14029,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 62,
+            "f1": 0.008761,
+            "incorrect_candidates": 13967,
+            "missing_candidates": 63,
+            "precision": 0.004419,
+            "recall": 0.496
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.94,
+            "candidate_occurrences": 2559,
+            "documents_with_candidates": 188,
+            "exact_normalized_matches": 80,
+            "f1": 0.059613,
+            "incorrect_candidates": 2479,
+            "missing_candidates": 45,
+            "precision": 0.031262,
+            "recall": 0.64
+          }
+        }
+      }
+    },
+    "total_tax_amount": {
+      "methods": {
+        "combined_rule_based": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.915,
+            "candidate_occurrences": -811.0,
+            "documents_with_candidates": -183.0,
+            "exact_normalized_matches": -22.0,
+            "f1": 0.028642,
+            "incorrect_candidates": -789.0,
+            "missing_candidates": 22.0,
+            "precision": 0.039811,
+            "recall": -0.5
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 882,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 27,
+            "f1": 0.058315,
+            "incorrect_candidates": 855,
+            "missing_candidates": 17,
+            "precision": 0.030612,
+            "recall": 0.613636
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.085,
+            "candidate_occurrences": 71,
+            "documents_with_candidates": 17,
+            "exact_normalized_matches": 5,
+            "f1": 0.086957,
+            "incorrect_candidates": 66,
+            "missing_candidates": 39,
+            "precision": 0.070423,
+            "recall": 0.113636
+          }
+        },
+        "coordinate_informed": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.915,
+            "candidate_occurrences": -1541.0,
+            "documents_with_candidates": -183.0,
+            "exact_normalized_matches": -20.0,
+            "f1": 0.053231,
+            "incorrect_candidates": -1521.0,
+            "missing_candidates": 20.0,
+            "precision": 0.050328,
+            "recall": -0.454546
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 1617,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 25,
+            "f1": 0.030102,
+            "incorrect_candidates": 1592,
+            "missing_candidates": 19,
+            "precision": 0.015461,
+            "recall": 0.568182
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.085,
+            "candidate_occurrences": 76,
+            "documents_with_candidates": 17,
+            "exact_normalized_matches": 5,
+            "f1": 0.083333,
+            "incorrect_candidates": 71,
+            "missing_candidates": 39,
+            "precision": 0.065789,
+            "recall": 0.113636
+          }
+        },
+        "keyword_label": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.27,
+            "candidate_occurrences": -289.0,
+            "documents_with_candidates": -54.0,
+            "exact_normalized_matches": -20.0,
+            "f1": 0.014607,
+            "incorrect_candidates": -269.0,
+            "missing_candidates": 20.0,
+            "precision": 0.169094,
+            "recall": -0.454546
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.31,
+            "candidate_occurrences": 309,
+            "documents_with_candidates": 62,
+            "exact_normalized_matches": 25,
+            "f1": 0.141643,
+            "incorrect_candidates": 284,
+            "missing_candidates": 19,
+            "precision": 0.080906,
+            "recall": 0.568182
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.04,
+            "candidate_occurrences": 20,
+            "documents_with_candidates": 8,
+            "exact_normalized_matches": 5,
+            "f1": 0.15625,
+            "incorrect_candidates": 15,
+            "missing_candidates": 39,
+            "precision": 0.25,
+            "recall": 0.113636
+          }
+        },
+        "nearby_spatial": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.27,
+            "candidate_occurrences": -404.0,
+            "documents_with_candidates": -54.0,
+            "exact_normalized_matches": -21.0,
+            "f1": 0.026348,
+            "incorrect_candidates": -383.0,
+            "missing_candidates": 21.0,
+            "precision": 0.106759,
+            "recall": -0.477273
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 0.315,
+            "candidate_occurrences": 434,
+            "documents_with_candidates": 63,
+            "exact_normalized_matches": 26,
+            "f1": 0.108787,
+            "incorrect_candidates": 408,
+            "missing_candidates": 18,
+            "precision": 0.059908,
+            "recall": 0.590909
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.045,
+            "candidate_occurrences": 30,
+            "documents_with_candidates": 9,
+            "exact_normalized_matches": 5,
+            "f1": 0.135135,
+            "incorrect_candidates": 25,
+            "missing_candidates": 39,
+            "precision": 0.166667,
+            "recall": 0.113636
+          }
+        },
+        "regex": {
+          "delta_v2_minus_v1": {
+            "candidate_coverage_over_all_documents": -0.06,
+            "candidate_occurrences": -11470.0,
+            "documents_with_candidates": -12.0,
+            "exact_normalized_matches": -7.0,
+            "f1": 0.014661,
+            "incorrect_candidates": -11463.0,
+            "missing_candidates": 7.0,
+            "precision": 0.007488,
+            "recall": -0.159091
+          },
+          "v1": {
+            "candidate_coverage_over_all_documents": 1.0,
+            "candidate_occurrences": 14029,
+            "documents_with_candidates": 200,
+            "exact_normalized_matches": 32,
+            "f1": 0.004548,
+            "incorrect_candidates": 13997,
+            "missing_candidates": 12,
+            "precision": 0.002281,
+            "recall": 0.727273
+          },
+          "v2_text_only": {
+            "candidate_coverage_over_all_documents": 0.94,
+            "candidate_occurrences": 2559,
+            "documents_with_candidates": 188,
+            "exact_normalized_matches": 25,
+            "f1": 0.019209,
+            "incorrect_candidates": 2534,
+            "missing_candidates": 19,
+            "precision": 0.009769,
+            "recall": 0.568182
+          }
+        }
+      }
+    }
+  },
+  "schema_version": "cmul8.field_extraction_v2.comparison.v1"
+}
