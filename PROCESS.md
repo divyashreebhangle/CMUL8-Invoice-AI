@@ -116,3 +116,26 @@ Actual working duration: To be recorded at the end of the session.
 - Decision: retain all 350 documents as separate records for split creation.
 - No annotation values were used during duplicate investigation.
 
+
+## Milestone 6 — Development/Test Split Frozen
+
+Date: 26 December 2026
+
+- Created and committed the frozen 350-document split.
+- Development partition: 200 documents.
+- Test partition: 150 documents.
+- Split strategy: proportional stratified random allocation using page-count group and first-page text density.
+- Random seed: 42.
+- No annotation values were used to create the split.
+- Near-duplicate candidates were investigated before splitting; no confirmed duplicate documents were identified.
+- Verified that no PDF files were included in the Git commit.
+- Verified that the Git working tree was clean after the commit.
+
+Frozen split commit:
+3b01c6463fb0bdd409df67f90b07a3e90af81104
+
+Manifest SHA-256:
+0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca
+
+Decision: The split manifest is frozen. It must not be regenerated or modified. All development experiments must use only development IDs. Test annotations must remain untouched until final evaluation.
+
