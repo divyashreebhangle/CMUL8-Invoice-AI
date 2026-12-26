@@ -174,6 +174,81 @@ The Tesseract fallback is covered by a synthetic image-only PDF test. The real
 development run did not need fallback OCR because all 330 pages had sufficient
 embedded PDF text. No test PDF or annotation was opened.
 
+## Stage 4A/4B: word extraction and coordinate alignment
+
+Run page-aware word extraction first:
+
+```powershell
+uv run python scripts/run_word_extraction.py
+```
+
+Then run development-only annotation alignment:
+
+```powershell
+uv run python scripts/run_coordinate_alignment.py
+```
+
+Stage 4A writes:
+
+- `artifacts/word_extraction/development_words.jsonl`
+- `artifacts/word_extraction/failures.jsonl`
+- `artifacts/word_extraction/run_summary.json`
+
+Each page uses one-based page numbering and records page dimensions in PDF
+points. Each word preserves raw text, PDF-point coordinates, source coordinate
+space, block number, line number, word number, and page number. PyMuPDF words
+use `get_text("words")`. Image-only pages use Tesseract `image_to_data`; raw
+rendered-image pixel boxes and transformed PDF-point boxes are both retained.
+
+Stage 4B writes:
+
+- `artifacts/coordinate_alignment/development_alignment.jsonl`
+- `artifacts/coordinate_alignment/failures.jsonl`
+- `artifacts/coordinate_alignment/alignment_summary.json`
+
+Annotation `image_dims` is parsed as `[height, width, channels]`. Scale factors
+are calculated independently from each actual PDF page width and height. The
+original annotation pixel box, transformed PDF box, candidate page numbers,
+matched words, combined word box, and IoU are retained separately.
+
+Actual development results:
+
+- Word extraction: 200 documents, 330 pages, 72,432 words, zero failures.
+- Word methods: 330 PyMuPDF pages, 0 Tesseract fallback pages.
+- Coordinate alignment: 200 documents, 727 field occurrences, zero failures.
+- All 727 fields had at least one page whose dimensions matched `image_dims`.
+- 587 fields had only page 1 as a dimension candidate.
+- The revised evidence-based page-mapping status counts are:
+  `text_and_geometry_agree` = 519, `geometry_only_unique_page` = 106,
+  `text_match_multiple_pages` = 55, `text_geometry_ambiguous` = 17,
+  `text_geometry_conflict` = 16, and `no_text_or_geometry_evidence` = 14.
+- All 727 occurrences remain represented. Inferred page numbers are null for
+  conflicts and unresolved ambiguities; they are not ground-truth labels.
+
+The annotation files contain no page numbers. Page 1 is strongly supported by
+the image-dimension correspondence, but repeated page layouts and repeated
+values make page association uncertain for some multi-page documents. The
+revised policy normalizes annotation and word text case-insensitively and
+alphanumerically, evaluates every dimension-compatible page, and combines text
+match evidence with IoU geometry. A page is assigned only when the evidence
+agrees or when a single compatible page is available without a text match.
+Conflicting or ambiguous records retain all candidate evidence and do not
+receive a silent page assignment.
+
+The previous audit identified 15 highest-IoU/text conflicts and 10 cases with
+no convincing text match. After the revised policy, all 15 conflicts are
+`text_geometry_conflict` with no inferred page. Nine of the ten no-match cases
+are `no_text_or_geometry_evidence`; `syng0129 / amount_due / 0` is now also
+retained unassigned as a conflict because exact short-token matching found the
+value on a page different from the geometric winner. The regression
+`ffcy0002 / Invoice_number / 17795` is therefore not assigned to page 2.
+
+Alignment quality is geometric IoU against combined PyMuPDF word boxes, not
+field extraction accuracy. Mean best IoU by field remains: `Invoice_number` 0.601837,
+`Purchase_order` 0.522313, `Invoice_date` 0.614102, `due_date` 0.619298,
+`amount_due` 0.493332, `total_amount` 0.539169, and `total_tax_amount` 0.514226.
+No seven-field extraction rules have been implemented.
+
 ## Project Structure
 - `artifacts/` — dataset metadata, split manifest and analysis reports
 - `data/raw/labeled/` — locally downloaded PDFs (not committed)

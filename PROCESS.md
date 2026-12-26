@@ -337,3 +337,120 @@ annotations were accessed, and the frozen manifest SHA-256 remained
 - The output contains extracted document text and is intentionally left for
   review; raw PDFs remain excluded from Git.
 
+## Milestone 10 — Stage 4A/4B Word Extraction and Coordinate Alignment
+
+Date: 26 December 2026
+
+### Stage 4A implementation
+
+- Added `src/cmul8_invoice_ai/word_extraction.py` and
+  `scripts/run_word_extraction.py`.
+- The implementation uses the existing manifest loader and processes only the
+  200 development IDs.
+- Every page is processed with one-based page numbering and PDF-point page
+  dimensions.
+- PyMuPDF `get_text("words")` preserves word text, bounding boxes, block,
+  line, word, and page numbers.
+- Tesseract `image_to_data` is the documented fallback for pages with no word
+  output or fewer than 20 extracted text characters. Its raw image-pixel boxes
+  and transformed PDF-point boxes are retained separately.
+- Page/document failures are recorded and do not stop subsequent documents.
+
+### Stage 4B implementation
+
+- Added `src/cmul8_invoice_ai/coordinate_alignment.py` and
+  `scripts/run_coordinate_alignment.py`.
+- Annotation `image_dims` is parsed from its stored string representation.
+- X and Y scale factors are calculated from each actual page rectangle and the
+  annotation image dimensions; no fixed 2.778 scale is used.
+- Original annotation pixel boxes and transformed PDF-point boxes are both
+  preserved.
+- Word boxes whose centers fall inside an annotation box are combined, with an
+  overlap fallback, before IoU is calculated.
+- All dimension-compatible PDF pages are evaluated as candidates. Annotation
+  and word text are compared using case-insensitive alphanumeric normalization.
+  Candidate-page records retain normalized text, text-match pages, key-match
+  pages, transformed boxes, matched words, combined boxes, IoU, and the
+  geometric winner/margin.
+- The revised page policy assigns `text_and_geometry_agree` only when a unique
+  value match and the geometric winner agree. A conflict is retained as
+  `text_geometry_conflict` with a null inferred page. Multiple text-match
+  pages remain `text_match_multiple_pages` unless key-label and geometry
+  evidence jointly identify one page. A single dimension-compatible page with
+  no text match is `geometry_only_unique_page`; multiple candidates with no
+  text match remain `no_text_or_geometry_evidence`. `text_geometry_ambiguous`
+  records retain evidence but remain unassigned when a single text match and
+  geometry do not provide enough agreement.
+- Added unit and regression tests for every decision status, including
+  `ffcy0002 / Invoice_number / 17795`, which must not be assigned to page 2.
+  Tests also cover image-dimension parsing, coordinate conversion, IoU,
+  multi-word unions, one-based page numbers, unique/multiple candidates,
+  conflicts, no-text cases, and test-ID rejection.
+
+### Commands and actual results
+
+```powershell
+uv run python -m unittest discover -s tests -v
+uv run python scripts/run_word_extraction.py
+uv run python scripts/run_coordinate_alignment.py
+```
+
+The complete automated test suite passed after the policy revision.
+
+Stage 4A result:
+
+- Documents attempted/completed: 200/200.
+- Pages attempted/completed: 330/330.
+- Words extracted: 72,432.
+- PyMuPDF word pages: 330.
+- Tesseract word fallback pages: 0.
+- Failures: 0.
+- Runtime: 6.708976 seconds.
+
+Stage 4B result:
+
+- Documents aligned: 200/200.
+- Annotation field occurrences: 727.
+- Dimension-match candidates: 727/727.
+- Unique page candidates: 587.
+- Page-mapping statuses: `text_and_geometry_agree` 519,
+  `geometry_only_unique_page` 106, `text_match_multiple_pages` 55,
+  `text_geometry_ambiguous` 17, `text_geometry_conflict` 16, and
+  `no_text_or_geometry_evidence` 14.
+- Inferred pages are evidence-based only. Conflict and unresolved ambiguous
+  records have a null inferred page while retaining all candidate evidence.
+- No dimension matches: 0.
+- Failures: 0.
+- Runtime: 1.691963 seconds for the revised alignment run.
+
+Page-number conclusion:
+
+- The annotation schema has no page-number field.
+- All 727 annotations include page 1 as a dimension-compatible candidate.
+- 587 have only page 1 as a candidate, supporting the first-page hypothesis.
+- The output now uses text and geometry together. The 15 conflicts from the
+  previous audit are all retained as `text_geometry_conflict` with no inferred
+  page. Of the 10 previous no-match cases, 9 are
+  `no_text_or_geometry_evidence`; `syng0129 / amount_due / 0` is retained as a
+  conflict because a short-token text match disagreed with the geometric
+  winner.
+- `ffcy0002 / Invoice_number / 17795` has a text match on page 1 and a higher
+  IoU on page 2; it is intentionally unassigned rather than inferred to page 2.
+- These are alignment inferences, not ground-truth page labels. Candidate
+  pages and evidence are retained for review whenever the policy cannot safely
+  resolve the mapping.
+
+Outputs:
+
+- `artifacts/word_extraction/development_words.jsonl`
+- `artifacts/word_extraction/failures.jsonl`
+- `artifacts/word_extraction/run_summary.json`
+- `artifacts/coordinate_alignment/development_alignment.jsonl`
+- `artifacts/coordinate_alignment/failures.jsonl`
+- `artifacts/coordinate_alignment/alignment_summary.json`
+
+The frozen manifest SHA-256 remains
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+No test PDFs or annotations were accessed, and no seven-field extraction rules
+were implemented.
+

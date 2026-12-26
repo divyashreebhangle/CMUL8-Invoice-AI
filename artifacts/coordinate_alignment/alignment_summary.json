@@ -1,0 +1,2058 @@
+{
+  "alignment_by_document": {
+    "ffcy0002": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.425573,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 2,
+        "text_and_geometry_agree": 1,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "ffpm0094": {
+      "field_occurrences": 1,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.518738,
+      "status_counts": {
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 1
+    },
+    "fgwd0023": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.62833,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "fhfy0085": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.587545,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fhhh0144": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.58259,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fhkc0141": {
+      "field_occurrences": 2,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.604196,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 2
+    },
+    "fjmp0115": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.646014,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_geometry_ambiguous": 1,
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "fjvp0060": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.668117,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "fkwb0046": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.415771,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 5
+    },
+    "fmcw0012": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.633578,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "fmjb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.664925,
+      "status_counts": {
+        "text_match_multiple_pages": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fmnp0115": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.740655,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "fpym0047": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.658915,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fqwm0045": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.688272,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fqxk0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.718708,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_geometry_ambiguous": 1,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "frkk0024": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.565786,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fsgb0114": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.624628,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fsyl0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.650877,
+      "status_counts": {
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "fxpy0060": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.540168,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fybn0018": {
+      "field_occurrences": 3,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.701066,
+      "status_counts": {
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "fydc0210": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.749698,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "fzdw0051": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.763043,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "ggyv0040": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.539422,
+      "status_counts": {
+        "text_and_geometry_agree": 3,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "ghfk0010": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.6408,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "ghwm0010": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.405754,
+      "status_counts": {
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "ghyx0215": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.62701,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "glfm0045": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.687551,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "glyg0129": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.636803,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "gmdy0036": {
+      "field_occurrences": 3,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.653815,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "gmfh0118": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.673307,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "gmlv0002": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.447157,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "gqgl0036": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.703646,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "grdb0022": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.62402,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "grlf0045": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.739774,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "grxj0110": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.0,
+      "status_counts": {
+        "geometry_only_unique_page": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "grxp0028": {
+      "field_occurrences": 3,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.596438,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 1,
+        "text_geometry_ambiguous": 1,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "gxbd0006": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.584716,
+      "status_counts": {
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "hfhv0061": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.406651,
+      "status_counts": {
+        "geometry_only_unique_page": 5,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 6
+    },
+    "hgkk0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.703209,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 1,
+        "text_and_geometry_agree": 1,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "hjbl0010": {
+      "field_occurrences": 3,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.445333,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 1,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "hjpv0105": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.737245,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "hlff0097": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.559824,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "hmfk0009": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.197621,
+      "status_counts": {
+        "geometry_only_unique_page": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "hmxd0060": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.261976,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "hngg0037": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.731913,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "hnjb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.458222,
+      "status_counts": {
+        "text_geometry_conflict": 3,
+        "text_match_multiple_pages": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "hpfh0022": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.671739,
+      "status_counts": {
+        "geometry_only_unique_page": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "hqnv0040": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.760814,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "hqpg0039": {
+      "field_occurrences": 3,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.719192,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 2,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "hqvf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.448439,
+      "status_counts": {
+        "text_and_geometry_agree": 3,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "htwk0010": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.594259,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "hzgk0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.680475,
+      "status_counts": {
+        "text_geometry_ambiguous": 1,
+        "text_geometry_conflict": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "hzpx0071": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.164506,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "jfyb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.480773,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "jjlh0144": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.520571,
+      "status_counts": {
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "jkkv0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.598607,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "jlbh0038": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.664786,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "jlld0035": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.774435,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "jnbn0018": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.564316,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "jykj0071": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.336182,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "kfkh0042": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.704015,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "kggw0051": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.692943,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "kgpj0035": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.62083,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "kjkv0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.76368,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "ksgh0004": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.693463,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "ktdb0046": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.69792,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "kthk0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.541153,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "kykj0062": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.536067,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "lfdl0024": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.75726,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "lhvx0047": {
+      "field_occurrences": 3,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.466875,
+      "status_counts": {
+        "text_and_geometry_agree": 2,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "ljbf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.374129,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "lkxd0060": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.621393,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "llbh0038": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.678176,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "lqlh0050": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.588252,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "mfmj0110": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.430648,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "mhbp0055": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.563192,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "mjbf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.483953,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "mjbw0129": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.525426,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "mjfm0044": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.683363,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "mjjk0042": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.712129,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "mjpy0094": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.575554,
+      "status_counts": {
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "mlbd0006": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.562496,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "mlfm0033": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.638272,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "mmvy0082": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.561222,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "mmxh0029": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.584026,
+      "status_counts": {
+        "text_and_geometry_agree": 6
+      },
+      "with_dimension_candidate": 6
+    },
+    "mpmb0100": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.451841,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "mqnk0010": {
+      "field_occurrences": 3,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.282487,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "mqxp0045": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.658283,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 5
+    },
+    "mshn0038": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.629985,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "msnp0115": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.537035,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "mtvb0105": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.548781,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "mydg0033": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.751548,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "mykk0143": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.499751,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "nfwb0046": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.655432,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 5
+    },
+    "nfyb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.374261,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "nggg0027": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.693253,
+      "status_counts": {
+        "geometry_only_unique_page": 3,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 5
+    },
+    "nhnd0145": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.373754,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "njkv0007": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.500108,
+      "status_counts": {
+        "geometry_only_unique_page": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "njvl0044": {
+      "field_occurrences": 5,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.628969,
+      "status_counts": {
+        "text_and_geometry_agree": 4,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 5
+    },
+    "nkfy0004": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.682992,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "nkxd0060": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.545192,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "nlbw0181": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.721404,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "nlyx0146": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.490896,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 4
+    },
+    "nmhm0045": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.370709,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 5
+    },
+    "npdw0051": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.630943,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 5
+    },
+    "npkk0143": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.50646,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "npvf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.51937,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "nqhd0060": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.572181,
+      "status_counts": {
+        "text_and_geometry_agree": 6
+      },
+      "with_dimension_candidate": 6
+    },
+    "nqll0044": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.507967,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "nqpl0094": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.58241,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "nrpv0117": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.564541,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "nspc0030": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.642614,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "ntdn0001": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.727466,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "nzjh0042": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.494513,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "pfnm0085": {
+      "field_occurrences": 3,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.483763,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 1,
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "pgwj0091": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.44022,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "phfm0045": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.669208,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "pjld0148": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.559298,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 6
+    },
+    "pjpk0014": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.738552,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "pjvh0129": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.552569,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "pjxf0107": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.497984,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "pkbf0145": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.590214,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "pkvh0048": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.445496,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 5
+    },
+    "pkwn0016": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.685448,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "pmvc0030": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.629128,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 6
+    },
+    "pnnp0115": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.364427,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "ppfj0064": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.585633,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "ppvx0047": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.660652,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 2
+    },
+    "ptkv0039": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.724646,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "pyfm0189": {
+      "field_occurrences": 3,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.711061,
+      "status_counts": {
+        "text_and_geometry_agree": 2,
+        "text_geometry_conflict": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "pyhj0042": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.415193,
+      "status_counts": {
+        "text_and_geometry_agree": 3,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "pymp0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.550048,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "qgkw0037": {
+      "field_occurrences": 2,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.608583,
+      "status_counts": {
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "qgmh0008": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.590662,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "qgng0129": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.583569,
+      "status_counts": {
+        "text_geometry_ambiguous": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "qhpy0036": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.443757,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "qkmp0115": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.58439,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "qljn0026": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.68138,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "qlnb0036": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.633923,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "qqbl0010": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.093157,
+      "status_counts": {
+        "geometry_only_unique_page": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "qrmj0107": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.490667,
+      "status_counts": {
+        "geometry_only_unique_page": 3,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "qxgm0044": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.653645,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "qymd0216": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.558342,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "qzwy0047": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.62809,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "rfmj0110": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.409808,
+      "status_counts": {
+        "text_and_geometry_agree": 3,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "rhyb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.56099,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "rkfg0101": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.617582,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rndb0044": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.858864,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rpmp0137": {
+      "field_occurrences": 5,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.450345,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 1,
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 5
+    },
+    "rpxv0061": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.644288,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rqkh0042": {
+      "field_occurrences": 4,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.7206,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "rtnb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.452974,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "rxbw0181": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.648886,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rxhv0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.586333,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rypm0019": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.746279,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "rzfp0026": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.599977,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "rzwf0071": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.594877,
+      "status_counts": {
+        "geometry_only_unique_page": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "sfbx0063": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.155091,
+      "status_counts": {
+        "geometry_only_unique_page": 3,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "sfwb0046": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.727454,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "skpv0105": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.421074,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "skxd0060": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.576436,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "slmb0108": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.423916,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "smnp0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.440662,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "snjp0107": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.269857,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "snmp0115": {
+      "field_occurrences": 4,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.534784,
+      "status_counts": {
+        "text_and_geometry_agree": 3,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "syng0129": {
+      "field_occurrences": 5,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.340918,
+      "status_counts": {
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 4
+      },
+      "with_dimension_candidate": 5
+    },
+    "tflj0110": {
+      "field_occurrences": 5,
+      "inferred_page_count": 5,
+      "mean_best_iou": 0.474259,
+      "status_counts": {
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 5
+    },
+    "tgmf0040": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.594434,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "thgp0041": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.571947,
+      "status_counts": {
+        "text_match_multiple_pages": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "thvd0030": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.655,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "tjcv0027": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.68397,
+      "status_counts": {
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "tjxp0031": {
+      "field_occurrences": 3,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.46317,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 1,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "tkff0071": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.608539,
+      "status_counts": {
+        "geometry_only_unique_page": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "tkkk0010": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.251256,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 3,
+        "text_match_multiple_pages": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "tnfm0044": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.647756,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "tnvf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.522471,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "tphh0144": {
+      "field_occurrences": 4,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.587395,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 1,
+        "text_and_geometry_agree": 2,
+        "text_geometry_ambiguous": 1
+      },
+      "with_dimension_candidate": 4
+    },
+    "trlw0028": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.357476,
+      "status_counts": {
+        "geometry_only_unique_page": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "trvf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.438085,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "tydw0051": {
+      "field_occurrences": 6,
+      "inferred_page_count": 6,
+      "mean_best_iou": 0.615828,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 5
+      },
+      "with_dimension_candidate": 6
+    },
+    "tyvk0067": {
+      "field_occurrences": 2,
+      "inferred_page_count": 2,
+      "mean_best_iou": 0.559138,
+      "status_counts": {
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "tzgv0061": {
+      "field_occurrences": 2,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.663872,
+      "status_counts": {
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 2
+    },
+    "xfcv0206": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.643009,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "xlhd0051": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.539271,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "xmjb0108": {
+      "field_occurrences": 4,
+      "inferred_page_count": 0,
+      "mean_best_iou": 0.47408,
+      "status_counts": {
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "xpnd0216": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.695673,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "xpnx0025": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.754256,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "xqpv0126": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.60171,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "xxbc0146": {
+      "field_occurrences": 5,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.651039,
+      "status_counts": {
+        "no_text_or_geometry_evidence": 2,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 5
+    },
+    "yjhd0006": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.550824,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 4
+    },
+    "ylfh0144": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.650098,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "yrvf0145": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.44369,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "yxwd0056": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.667373,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "zfkj0110": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.564014,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "zfnp0115": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.20067,
+      "status_counts": {
+        "geometry_only_unique_page": 2,
+        "text_and_geometry_agree": 1
+      },
+      "with_dimension_candidate": 3
+    },
+    "zfvn0094": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.615991,
+      "status_counts": {
+        "text_and_geometry_agree": 3
+      },
+      "with_dimension_candidate": 3
+    },
+    "zfvx0047": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.672865,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "zlfd0006": {
+      "field_occurrences": 4,
+      "inferred_page_count": 4,
+      "mean_best_iou": 0.51843,
+      "status_counts": {
+        "text_and_geometry_agree": 4
+      },
+      "with_dimension_candidate": 4
+    },
+    "zpgl0036": {
+      "field_occurrences": 3,
+      "inferred_page_count": 1,
+      "mean_best_iou": 0.768688,
+      "status_counts": {
+        "text_and_geometry_agree": 1,
+        "text_match_multiple_pages": 2
+      },
+      "with_dimension_candidate": 3
+    },
+    "zsdc0141": {
+      "field_occurrences": 3,
+      "inferred_page_count": 3,
+      "mean_best_iou": 0.640753,
+      "status_counts": {
+        "geometry_only_unique_page": 1,
+        "text_and_geometry_agree": 2
+      },
+      "with_dimension_candidate": 3
+    }
+  },
+  "alignment_by_field": {
+    "Invoice_date": {
+      "inferred_page_count": 168,
+      "iou_ge_0_5": 169,
+      "mean_best_iou": 0.614102,
+      "median_best_iou": 0.641112,
+      "occurrences": 195,
+      "status_counts": {
+        "geometry_only_unique_page": 36,
+        "no_text_or_geometry_evidence": 5,
+        "text_and_geometry_agree": 132,
+        "text_geometry_ambiguous": 3,
+        "text_geometry_conflict": 4,
+        "text_match_multiple_pages": 15
+      },
+      "value_text_match_count": 154,
+      "with_dimension_candidate": 195,
+      "with_matched_words": 189
+    },
+    "Invoice_number": {
+      "inferred_page_count": 165,
+      "iou_ge_0_5": 159,
+      "mean_best_iou": 0.601837,
+      "median_best_iou": 0.615916,
+      "occurrences": 191,
+      "status_counts": {
+        "geometry_only_unique_page": 18,
+        "no_text_or_geometry_evidence": 2,
+        "text_and_geometry_agree": 147,
+        "text_geometry_ambiguous": 1,
+        "text_geometry_conflict": 6,
+        "text_match_multiple_pages": 17
+      },
+      "value_text_match_count": 171,
+      "with_dimension_candidate": 191,
+      "with_matched_words": 187
+    },
+    "Purchase_order": {
+      "inferred_page_count": 46,
+      "iou_ge_0_5": 35,
+      "mean_best_iou": 0.522313,
+      "median_best_iou": 0.571558,
+      "occurrences": 55,
+      "status_counts": {
+        "geometry_only_unique_page": 11,
+        "no_text_or_geometry_evidence": 2,
+        "text_and_geometry_agree": 35,
+        "text_geometry_conflict": 3,
+        "text_match_multiple_pages": 4
+      },
+      "value_text_match_count": 42,
+      "with_dimension_candidate": 55,
+      "with_matched_words": 52
+    },
+    "amount_due": {
+      "inferred_page_count": 82,
+      "iou_ge_0_5": 58,
+      "mean_best_iou": 0.493332,
+      "median_best_iou": 0.590672,
+      "occurrences": 91,
+      "status_counts": {
+        "geometry_only_unique_page": 16,
+        "no_text_or_geometry_evidence": 1,
+        "text_and_geometry_agree": 66,
+        "text_geometry_ambiguous": 4,
+        "text_geometry_conflict": 1,
+        "text_match_multiple_pages": 3
+      },
+      "value_text_match_count": 74,
+      "with_dimension_candidate": 91,
+      "with_matched_words": 76
+    },
+    "due_date": {
+      "inferred_page_count": 18,
+      "iou_ge_0_5": 23,
+      "mean_best_iou": 0.619298,
+      "median_best_iou": 0.660896,
+      "occurrences": 26,
+      "status_counts": {
+        "geometry_only_unique_page": 5,
+        "no_text_or_geometry_evidence": 1,
+        "text_and_geometry_agree": 13,
+        "text_geometry_ambiguous": 1,
+        "text_match_multiple_pages": 6
+      },
+      "value_text_match_count": 20,
+      "with_dimension_candidate": 26,
+      "with_matched_words": 25
+    },
+    "total_amount": {
+      "inferred_page_count": 106,
+      "iou_ge_0_5": 97,
+      "mean_best_iou": 0.539169,
+      "median_best_iou": 0.599102,
+      "occurrences": 125,
+      "status_counts": {
+        "geometry_only_unique_page": 16,
+        "no_text_or_geometry_evidence": 3,
+        "text_and_geometry_agree": 90,
+        "text_geometry_ambiguous": 6,
+        "text_geometry_conflict": 2,
+        "text_match_multiple_pages": 8
+      },
+      "value_text_match_count": 106,
+      "with_dimension_candidate": 125,
+      "with_matched_words": 111
+    },
+    "total_tax_amount": {
+      "inferred_page_count": 40,
+      "iou_ge_0_5": 28,
+      "mean_best_iou": 0.514226,
+      "median_best_iou": 0.560623,
+      "occurrences": 44,
+      "status_counts": {
+        "geometry_only_unique_page": 4,
+        "text_and_geometry_agree": 36,
+        "text_geometry_ambiguous": 2,
+        "text_match_multiple_pages": 2
+      },
+      "value_text_match_count": 40,
+      "with_dimension_candidate": 44,
+      "with_matched_words": 40
+    }
+  },
+  "annotation_dir": "dataset_reference\\annotation",
+  "annotation_field_occurrences": 727,
+  "development_document_count": 200,
+  "development_page_count": 330,
+  "failed_documents": 0,
+  "failure_log": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\coordinate_alignment\\failures.jsonl",
+  "first_page_hypothesis": {
+    "annotation_has_no_page_metadata": true,
+    "fields_inferred_to_page_1": 625,
+    "fields_with_only_page_1_dimension_candidate": 587,
+    "fields_with_page_1_dimension_candidate": 727,
+    "interpretation": "Page 1 is supported only where text and geometry agree, or where it is the unique dimension-compatible page without a text match; conflicts and ambiguous records retain candidate pages without assigning a page. These are evidence-based inferences, not ground-truth page labels.",
+    "total_fields": 727
+  },
+  "manifest_sha256": "0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca",
+  "output_jsonl": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\coordinate_alignment\\development_alignment.jsonl",
+  "page_mapping_status_counts": {
+    "geometry_only_unique_page": 106,
+    "no_text_or_geometry_evidence": 14,
+    "text_and_geometry_agree": 519,
+    "text_geometry_ambiguous": 17,
+    "text_geometry_conflict": 16,
+    "text_match_multiple_pages": 55
+  },
+  "schema_version": "cmul8.coordinate_alignment.summary.v1",
+  "summary_path": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\coordinate_alignment\\alignment_summary.json",
+  "test_id_count": 150,
+  "test_ids_processed": 0,
+  "total_processing_time_seconds": 1.691963,
+  "word_output": "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\word_extraction\\development_words.jsonl"
+}
