@@ -139,3 +139,82 @@ Manifest SHA-256:
 
 Decision: The split manifest is frozen. It must not be regenerated or modified. All development experiments must use only development IDs. Test annotations must remain untouched until final evaluation.
 
+## Milestone 7 — OCR Environment Preparation
+
+Date: 26 December 2026
+
+### Installation
+
+- Confirmed that no Tesseract executable was available before setup.
+- Confirmed that the official Tesseract documentation directs Windows users to
+  the UB Mannheim Windows builds; current upstream documentation does not
+  provide a current official Windows installer.
+- Installed the 64-bit UB Mannheim package from the Windows Package Manager:
+  `UB-Mannheim.TesseractOCR`, package version `5.4.0.20240606`.
+- Installed the Python wrapper with the existing project dependency manager:
+  `pytesseract==0.3.13` using uv `0.14.0`.
+- Preserved the existing dependencies and regenerated the lockfile only through
+  uv's dependency update. `uv lock --check` must remain clean after this change.
+
+### Verified software
+
+| Component | Version or result |
+|---|---|
+| Python | 3.12.10 |
+| uv | 0.14.0 |
+| Tesseract OCR | 5.4.0.20240606 |
+| Leptonica | 1.84.1 |
+| pytesseract | 0.3.13 |
+| Pillow | 13.0.0 |
+| PyMuPDF | 2.3 |
+| pypdf | 7.4.2 |
+| Tesseract language packs | `eng`, `osd` |
+
+### Synthetic verification
+
+- Created an invoice-like image only in a temporary directory, with synthetic
+  text and no dataset content.
+- `pytesseract.image_to_string` returned the expected sample text.
+- `pytesseract.image_to_data` returned seven non-empty word records, each with
+  left, top, width, height, and confidence values.
+- Smoke test result: passed.
+- No OCR was run on development or test invoices during this milestone.
+
+### Windows user instructions
+
+In a new PowerShell window, install Tesseract with:
+
+```powershell
+winget install --exact --id UB-Mannheim.TesseractOCR --source winget
+```
+
+Accept the prompts, then verify with `tesseract --version` and
+`tesseract --list-langs`. If the command is not recognized, use
+`C:\Program Files\Tesseract-OCR\tesseract.exe` directly or add
+`C:\Program Files\Tesseract-OCR` to the user PATH and reopen PowerShell.
+For a PowerShell-only PATH update, use:
+
+```powershell
+$tesseractDir = 'C:\Program Files\Tesseract-OCR'
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if ([string]::IsNullOrWhiteSpace($userPath)) {
+    $userPath = $tesseractDir
+} elseif (($userPath -split ';') -notcontains $tesseractDir) {
+    $userPath = $userPath.TrimEnd(';') + ';' + $tesseractDir
+}
+[Environment]::SetEnvironmentVariable('Path', $userPath, 'User')
+```
+
+Close and reopen PowerShell after changing PATH.
+
+The project wrapper is installed reproducibly with:
+
+```powershell
+uv sync --locked
+```
+
+If uv is not on PATH, use
+`$env:USERPROFILE\.local\bin\uv.exe sync --locked`.
+
+No dataset annotations were opened and no split files were changed.
+
