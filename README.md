@@ -94,12 +94,55 @@ no dataset PDF or test document was processed.
 ## Setup
 Run `uv sync --locked` to install dependencies.
 
+## Manifest-controlled development data
+
+All development processing must load data through
+`cmul8_invoice_ai.manifest.load_development_data`. The loader:
+
+1. Verifies the exact SHA-256 of `artifacts/split_manifest.json` before parsing
+   its JSON.
+2. Requires exactly 350 total IDs, with 200 development IDs and 150 test IDs.
+3. Checks uniqueness, disjointness, and the 350-ID union.
+4. Returns only development IDs and their local PDF paths.
+5. Fails if any development PDF is missing.
+
+The test partition is available only for split validation and is never returned
+by the development data loader. Test IDs are explicitly rejected by the
+development ID guard.
+
+Run the validation command from PowerShell:
+
+```powershell
+uv run python scripts/validate_development_data.py
+```
+
+Expected validation output includes:
+
+```text
+Manifest SHA-256: 0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca
+Development IDs: 200
+Development PDFs available: 200/200
+Test IDs in development set: 0
+Test IDs excluded: 150
+Validation: PASSED
+```
+
+Run the automated loader tests with:
+
+```powershell
+uv run python -m unittest discover -s tests -v
+```
+
+The tests use temporary synthetic manifests and placeholder files for failure
+cases. They do not inspect annotation values or run OCR.
+
 ## Project Structure
 - `artifacts/` — dataset metadata, split manifest and analysis reports
 - `data/raw/labeled/` — locally downloaded PDFs (not committed)
 - `dataset_reference/` — reference dataset repository (not committed)
 - `scripts/` — data preparation and analysis scripts
 - `src/` — reusable project code
+- `tests/` — manifest-loader tests
 
 ## Split Policy
 The development and test partitions are frozen in the split manifest. Development experiments must use only the 200 development IDs. The 150 test documents must remain untouched until final evaluation.

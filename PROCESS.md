@@ -218,3 +218,50 @@ If uv is not on PATH, use
 
 No dataset annotations were opened and no split files were changed.
 
+## Milestone 8 — Strict Development Data Loader
+
+Date: 26 December 2026
+
+### Implementation
+
+- Added `src/cmul8_invoice_ai/manifest.py` as the reusable manifest-controlled
+  data loader.
+- The loader hashes the manifest bytes and rejects a SHA-256 mismatch before
+  parsing JSON or exposing IDs.
+- It enforces the frozen 350-document structure: exactly 200 development IDs
+  and 150 test IDs.
+- It validates uniqueness within each partition, no cross-partition overlap,
+  and a 350-ID union.
+- `load_development_data` returns only development IDs and development PDF
+  paths. It rejects missing development PDFs and has an explicit guard against
+  test IDs.
+- Added `scripts/validate_development_data.py` for concise command-line
+  validation.
+- Added six standard-library `unittest` cases covering correct loading, hash
+  mismatch, missing development PDF, duplicate IDs, test-ID rejection, and
+  incorrect split sizes.
+- Synthetic test manifests and placeholder files are used for failure cases;
+  no annotation values are inspected.
+
+### Validation results
+
+Commands run:
+
+```powershell
+uv run python -m unittest discover -s tests -v
+uv run python scripts/validate_development_data.py
+```
+
+Results:
+
+- Automated tests: 6 passed.
+- Manifest SHA-256:
+  `0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+- Development IDs: 200.
+- Development PDFs available: 200/200.
+- Test IDs returned in the development set: 0.
+- Test IDs excluded: 150.
+- Validation status: PASSED.
+- No OCR was run and no field extraction was implemented.
+- The frozen manifest was not modified.
+
