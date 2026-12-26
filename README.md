@@ -136,6 +136,44 @@ uv run python -m unittest discover -s tests -v
 The tests use temporary synthetic manifests and placeholder files for failure
 cases. They do not inspect annotation values or run OCR.
 
+## OCR baseline
+
+Run the development-only OCR baseline with:
+
+```powershell
+uv run python scripts/run_ocr_baseline.py
+```
+
+The script always loads IDs through the frozen manifest loader and processes
+only the 200 development PDFs. It processes every page and writes:
+
+- `artifacts/ocr_baseline/development_ocr.jsonl` — one structured record per
+  development document, including page count, page-level text, extraction
+  method, page status, and processing timings.
+- `artifacts/ocr_baseline/failures.jsonl` — document/page failures; an empty
+  file means no failures were recorded.
+- `artifacts/ocr_baseline/run_summary.json` — manifest hash, counts, method
+  totals, Tesseract path, strategy, and total runtime.
+
+Baseline strategy: use PyMuPDF text when a page has at least 20 stripped text
+characters. Otherwise render that page at 200 DPI and run Tesseract `eng` with
+`--psm 3`. A page-level failure is recorded and does not stop later documents.
+
+Actual development run:
+
+- Documents attempted/completed: 200/200
+- Pages attempted/completed: 330/330
+- Document failures: 0
+- Page failures: 0
+- PyMuPDF text pages: 330
+- Tesseract fallback pages: 0
+- Total processing time: 5.611727 seconds
+- Test IDs processed: 0
+
+The Tesseract fallback is covered by a synthetic image-only PDF test. The real
+development run did not need fallback OCR because all 330 pages had sufficient
+embedded PDF text. No test PDF or annotation was opened.
+
 ## Project Structure
 - `artifacts/` — dataset metadata, split manifest and analysis reports
 - `data/raw/labeled/` — locally downloaded PDFs (not committed)

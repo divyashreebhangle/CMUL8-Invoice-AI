@@ -265,3 +265,75 @@ Results:
 - No OCR was run and no field extraction was implemented.
 - The frozen manifest was not modified.
 
+## Milestone 9 — Development OCR Baseline
+
+Date: 26 December 2026
+
+### Implementation
+
+- Added `src/cmul8_invoice_ai/ocr_baseline.py` for reproducible page-level
+  processing.
+- Added `scripts/run_ocr_baseline.py` as the development-only command-line
+  entry point.
+- The baseline calls the existing manifest loader before processing any PDF;
+  therefore the manifest hash and 200/150 split invariants are checked first.
+- Every development PDF is opened with PyMuPDF and every page is represented
+  in the JSONL record. Page failures are recorded without stopping later
+  documents.
+- Strategy decision: use PyMuPDF text when stripped page text has at least 20
+  characters. For shorter/empty pages, render at 200 DPI and run Tesseract
+  English with `--psm 3` through pytesseract.
+- Each document record includes document ID, filename, page count, page-level
+  text, extraction method, page/document status, and timings.
+- Added failure JSONL logging and a run summary containing document/page counts,
+  method counts, Tesseract executable, manifest hash, and total runtime.
+- Added synthetic tests for all-page representation, JSONL structure, test-ID
+  exclusion, corrupt-document continuation, manifest rejection, and the
+  image-only Tesseract fallback.
+
+### Commands and actual results
+
+```powershell
+uv run python -m unittest discover -s tests -v
+uv run python scripts/run_ocr_baseline.py
+```
+
+Test result: 11 tests passed with exit code 0.
+
+Real development baseline result:
+
+| Measure | Result |
+|---|---:|
+| Development documents attempted | 200 |
+| Development documents completed | 200 |
+| Pages attempted | 330 |
+| Pages completed | 330 |
+| Document failures | 0 |
+| Page failures | 0 |
+| PyMuPDF text pages | 330 |
+| Tesseract fallback pages | 0 |
+| Total processing time | 5.611727 seconds |
+| Test IDs processed | 0 |
+
+Output locations:
+
+- `artifacts/ocr_baseline/development_ocr.jsonl`
+- `artifacts/ocr_baseline/failures.jsonl`
+- `artifacts/ocr_baseline/run_summary.json`
+
+The Tesseract fallback was exercised only by a temporary synthetic image-only
+PDF test. All real development pages had at least 20 embedded text characters,
+so the real run used PyMuPDF text for all 330 pages. No test PDFs or
+annotations were accessed, and the frozen manifest SHA-256 remained
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+
+### Limitations and decisions
+
+- This is an OCR/text acquisition baseline only; it does not extract the seven
+  invoice fields, normalize values, generate bounding boxes, or evaluate
+  predictions.
+- The fallback threshold and Tesseract page segmentation mode are fixed and
+  recorded in the run summary for reproducibility.
+- The output contains extracted document text and is intentionally left for
+  review; raw PDFs remain excluded from Git.
+
