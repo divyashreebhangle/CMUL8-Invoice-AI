@@ -627,3 +627,439 @@ The frozen manifest SHA-256 remains
 No test PDFs, annotations, or predictions were accessed, and no commit or push
 was performed.
 
+## Milestone 13 - Stage 4C v2 Label Studio human-review preparation
+
+Date: 26 December 2026
+
+### Scope and preservation
+
+- Added `src/cmul8_invoice_ai/label_studio_prep.py`,
+  `scripts/prepare_label_studio.py`, `scripts/validate_label_studio.py`, and
+  `tests/test_label_studio_prep.py`.
+- The package reads the frozen manifest through the existing development-only
+  loader, the existing Stage 4C v2 proposal JSONL, development word output for
+  layout metadata, and only selected development PDFs.
+- Stage 4C v1/v2 source files and outputs were not modified. The frozen
+  manifest remains unchanged. No test PDFs, annotations, or predictions were
+  accessed.
+- No Label Studio package or SDK was installed in the project environment, and
+  no saved project labeling configuration was present. A local project XML
+  configuration was created from the documented Image, RectangleLabels, and
+  per-region TextArea controls.
+
+### Selection and rendering
+
+The review subset contains exactly 30 unique development IDs. Selection is
+reproducible with seed `20261226` and is recorded in
+`artifacts/label_studio/selected_documents.json`. It is a seeded stratified
+selection over v2 proposal metadata, with quotas for page-count groups,
+proposal-count groups, maximum-confidence groups, and fields with proposals;
+unused slots are filled by a seeded shuffle. This provides variation without
+reading annotation values or using test results.
+
+The selected subset contains 21 one-page, 4 two-page, and 5 three-or-more-page
+documents. It contains 5 documents with zero proposals, 9 with 1-5 proposals,
+and 16 with 6 or more proposals. The maximum-confidence strata are 5 none,
+2 low, 2 medium, and 21 high; the field-availability strata are 5 with zero,
+19 with one or two, and 6 with three or more fields containing proposals.
+
+Every page of every selected development PDF was rendered with PyMuPDF at
+144 DPI (`Matrix(2, 2)`). The package preserves one-based page numbers and
+records actual PNG dimensions. V2 boxes are originally in
+`rendered_pdf_144dpi` pixels; the generator scales X and Y independently to
+the actual rendered dimensions and then emits Label Studio percentage
+coordinates. It never invents a page or a box.
+
+### Label Studio schema and validation
+
+Each page is one import task because each task displays one invoice page. The
+task includes document ID, filename, page number, page count, image path, and
+image dimensions. A non-empty task prediction contains two results per v2
+proposal: a `rectanglelabels` result and a `textarea` result with the same
+region ID, as required for a per-region text control. Proposal ID, field,
+value, method, confidence, evidence, source words, original v2 box, converted
+box, and conversion scale are retained in result metadata.
+
+The validator checks that all 30 selected IDs are unique members of the
+development split; every selected page has an image and a task; all seven
+field labels are supported; every region has one rectangle and one linked
+textarea; proposal IDs are unique per region and retained in both linked
+results; pixel boxes are within image dimensions; normalized coordinates are
+within Label Studio's 0-100 percentage range; and separate predictions match
+the predictions embedded in tasks.
+
+Actual preparation results:
+
+| Measure | Result |
+|---|---:|
+| Selected development documents | 30 |
+| Page-image tasks/images | 55 |
+| Non-empty prediction objects | 39 |
+| Proposal rectangle regions | 223 |
+| Linked textarea regions | 223 |
+| Failed documents | 0 |
+| Test IDs present | 0 |
+
+The complete automated suite passed 46 tests with `OK`. The package validator
+also passed with the frozen manifest hash
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+
+### Local serving instructions
+
+Label Studio is not a project dependency. After installing or starting it
+separately, serve only `artifacts/label_studio` from PowerShell:
+
+```powershell
+$env:LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED = "true"
+$env:LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT = "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\label_studio"
+label-studio start
+```
+
+The tasks use `/data/local-files/?d=images/<document_id>/page-<page>.png`.
+Import `tasks.json` after creating a Label Studio project with
+`labeling_config.xml` and enabling use of predictions to pre-label tasks. The
+root is intentionally limited to the review-package directory; raw PDFs are
+not included. `artifacts/label_studio/reproduce.ps1` and the two scripts record
+the reproduction commands.
+
+No human review, reviewed annotation, or Label Studio decision is claimed by
+this milestone.
+
+## Milestone 14 - Label Studio export, review evidence, and readiness workflow
+
+Date: 26 December 2026
+
+### Scope and safety
+
+- Added `src/cmul8_invoice_ai/label_studio_review.py` and the scripts
+  `export_label_studio_review.py`, `preserve_label_studio_download.py`,
+  `validate_label_studio_review.py`,
+  `generate_label_studio_review_checklist.py`, and
+  `check_submission_readiness.py`.
+- The workflow reads the API token from `LABEL_STUDIO_API_KEY` and never
+  prints or persists the token. Each API export is written to a new timestamped
+  directory and is preserved byte-for-byte with a SHA-256 hash and metadata.
+- Existing `artifacts/label_studio/tasks.json`, `predictions.json`, and
+  `labeling_config.xml` are read-only inputs. Stage 4C v1/v2 outputs, the
+  frozen split manifest, and source annotations are not overwritten. No test
+  PDFs, annotations, or predictions were accessed.
+
+### Recovered export and actual validation
+
+The previously downloaded file
+`C:\Users\divya\Downloads\project-1-at-2026-12-26-19-27-caee439a.json` was
+preserved at
+`artifacts/label_studio_review/recovered/project-1-at-2026-12-26-19-27-caee439a.json`.
+Its SHA-256 is
+`1e89ab064ec35e9465a34a979378fffd6a3ecc12568a1fbfe9536e6876d9132e`.
+It contains one development task (`fydc0210`), one annotation, and five
+regions. The original package has no explicit review-decision control, so the
+export contains zero explicit accepted/rejected/corrected/added decisions.
+The derived evidence consequently marks reviewed regions and omitted proposal
+regions as `unreviewed`; it does not infer rejection from absence.
+
+Validation output is under
+`artifacts/label_studio_review/derived/project-1-at-2026-12-26-19-27-caee439a/`.
+The validator checked task identity, development-only document membership,
+page identity, target labels, percentage coordinates, region IDs, text values,
+and prediction-to-review relationships. Actual counts were: 55 original
+tasks, 1 exported task, 1 annotation, 5 review regions, 0 explicit decisions,
+and 0 test IDs.
+
+The local API export was not executed in this environment because
+`LABEL_STUDIO_API_KEY` was absent and the shell could not reach the local
+service. The exact command to run locally after setting the token is:
+
+```powershell
+$env:LABEL_STUDIO_API_KEY = "<your-token>"
+.\.venv\Scripts\python.exe scripts\export_label_studio_review.py --project-id 1 --base-url http://localhost:8080
+```
+
+### Explicit review control and checklist
+
+`artifacts/label_studio_review/merged_review_labeling_config.xml` is the
+merged, minimal configuration variant that preserves the original controls and
+adds a required per-region choice named `review_decision`. It has not been
+applied to Project 1 automatically. After
+preserving the current project/export, the reviewer may update the existing
+project configuration through the Label Studio UI and use
+`artifacts/label_studio_review/review_checklist.md` for four genuine actions:
+accept a correct suggestion, reject an incorrect suggestion, correct a value
+and box, and add a missed field. The checklist is procedural only and does not
+claim that any action occurred.
+
+After review, export all project tasks through the API, preserve the raw JSON,
+then run `validate_label_studio_review.py` on that raw file. Derived
+`review_evidence.jsonl` records explicit decisions and keeps unreviewed
+regions distinct from accepted/rejected/corrected/added evidence.
+
+The merged XML was accepted by the installed Label Studio 1.23.2
+`validate_label_config` parser. The original
+`artifacts/label_studio/labeling_config.xml` was not overwritten; its supplied
+SHA-256 remains
+`9480714a7c5de965c24e8e0f7765f5455bd8f5498634a3cae1d6d3fab0fbdec3`.
+
+### Readiness and remaining work
+
+`scripts/check_submission_readiness.py` created
+`artifacts/label_studio_review/readiness_summary.json`. It verified the
+manifest and all three supplied original Label Studio input hashes, found zero
+explicit review decisions, and correctly reported `final_submission_ready` as
+false. Final extraction, frozen-test evaluation, metrics, and submission
+reporting remain blocked until genuine review evidence exists and the final
+evaluation is explicitly authorized. No test evaluation was run.
+
+The complete automated suite passed 50 tests with `OK`. Syntax compilation of
+the new source and scripts also passed.
+
+## Milestone 16 - Human-review evidence regeneration fix
+
+Date: 27 December 2026
+
+The saved `artifacts/label_studio/human_review_export.json` was audited without
+modifying it or its backup. It contains four development tasks and eight
+explicit `review_decision` results: 3 accepted, 3 rejected, 1 corrected, and 1
+added. The previous zero count came from two defects: readiness selected an
+older derived export by default, and validation rejected a legitimate corrected
+region because its field label changed while the Label Studio region ID stayed
+stable.
+
+The validator now permits a corrected region to change its field label while
+still requiring valid labels, linked rectangle/text controls, coordinates, and
+stable task/region relationships. Readiness now uses the canonical
+`derived/human_review_export/review_evidence.jsonl` when present, or an
+explicit `--evidence` path; it no longer selects an arbitrary older derived
+file.
+
+Regeneration commands:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_label_studio_review.py artifacts\label_studio\human_review_export.json
+.\.venv\Scripts\python.exe scripts\check_submission_readiness.py --evidence artifacts\label_studio_review\derived\human_review_export\review_evidence.jsonl --overwrite
+```
+
+Actual regenerated results: 4 exported tasks, 4 annotations, 8 explicit
+decisions, 28 evidence records, and 0 test IDs. The readiness summary reports
+the decision count as 8 while leaving final submission readiness false because
+final test evaluation has intentionally not run. The raw export and backup
+remain byte-for-byte unchanged.
+
+## Milestone 15 - Label Studio PAT authentication fix
+
+Date: 26 December 2026
+
+The export workflow now treats `LABEL_STUDIO_API_KEY` as a Label Studio
+Personal Access Token. It POSTs `{"refresh": "<PAT>"}` to
+`/api/token/refresh/`, reads the returned `access` value, and sends
+`Authorization: Bearer <access>` on the project export request. Neither token
+is printed, logged, or written to export metadata. Raw export preservation and
+hashing are unchanged.
+
+Added tests cover successful refresh plus Bearer export authentication and
+HTTP 401 refresh failure without exposing the PAT. The full suite passed 52
+tests with `OK`. No original Label Studio artifacts, annotations, manifest, or
+test data were accessed or changed.
+
+## Milestone 17 - Final development extraction pipeline
+
+Date: 27 December 2026
+
+Implemented a separate final development pipeline without changing Stage 4C
+v1/v2 source or outputs. `unified_evaluation.py` provides a shared one-to-one
+bipartite evaluator for v1, v2, and final records in text-only, page-aware,
+and location-aware modes. The location IoU threshold is 0.10; unresolved
+spatial annotation occurrences are excluded from the scorable FN denominator
+and counted explicitly. `final_extraction.py` applies field-specific strict
+aliases, label-first evidence, monetary/identifier filters, spatial
+deduplication, ranking, and conservative abstention. `analyze_final_development.py`
+creates failure and abstention diagnostics. The eight human-review decisions
+are diagnostics/regression context only and are not used for inference.
+
+Commands used:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_label_studio_review.py artifacts\label_studio\human_review_export.json --overwrite
+.\.venv\Scripts\python.exe scripts\check_submission_readiness.py --evidence artifacts\label_studio_review\derived\human_review_export\review_evidence.jsonl --overwrite
+.\.venv\Scripts\python.exe scripts\run_final_development_extraction.py
+.\.venv\Scripts\python.exe scripts\run_unified_evaluation.py
+.\.venv\Scripts\python.exe scripts\analyze_final_development.py
+```
+
+Actual results: evidence regeneration reported 4 exported tasks, 4
+annotations, 8 explicit decisions (3 accepted, 3 rejected, 1 corrected, 1
+added), 28 evidence records, and 0 test IDs. Final extraction processed
+200/200 development documents and 330 pages with 0 failed documents and 0
+test IDs. Selected counts were Invoice_number 119, Purchase_order 15,
+Invoice_date 63, due_date 6, amount_due 33, total_amount 27, and
+total_tax_amount 11. The candidate output retained 2,582 supported ranked
+candidate occurrences across the seven fields.
+
+Location-aware final F1 values were 0.151 (Invoice_number), 0.034
+(Purchase_order), 0.409 (Invoice_date), 0.435 (due_date), 0.425
+(amount_due), 0.076 (total_amount), and 0.157 (total_tax_amount). These are
+development measurements, not claims of improvement. Conservative abstention
+improved precision for several fields relative to v1 but reduced coverage and
+recall. All metric details, TP/FP/FN, abstentions, and failure diagnostics are
+in `artifacts/final_extraction_development/`.
+
+The focused new tests passed 17/17. After the final code and documentation
+changes, the complete suite passed 63 tests with `OK`.
+
+The manifest SHA remains
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+No test PDFs, annotations, predictions, or evaluation outputs were accessed.
+This milestone stops before final test evaluation.
+
+## Milestone 18 - Final extraction quality diagnosis and controlled experiments
+
+Date: 27 December 2026
+
+### Diagnosis
+
+The audit used only existing v1/v2 candidates, final development outputs,
+development annotations, alignment records, and derived review evidence. It
+did not access test PDFs or test annotations.
+
+Correct values were present in the union of raw v1/v2 candidates for
+Invoice_number 161/191, Purchase_order 30/55, Invoice_date 130/195, due_date
+17/26, amount_due 52/91, total_amount 81/125, and total_tax_amount 32/44.
+Only 27, 3, 59, 6, 27, 9, and 4 respectively survived the current final
+ranking. The remaining occurrences were filtered by strict method/label policy
+or never generated. Common causes were regex-only values without label
+evidence, generic `date`/`due`/`total`/`tax` labels, compact dates such as
+`FEB22/03`, and OCR-shaped numeric or identifier values.
+
+The best unified location-aware raw methods were v2 keyword for
+Invoice_number, Purchase_order, due_date, amount_due, and total_tax_amount;
+v1 combined for Invoice_date; and v1 keyword for total_amount. The eight
+human-review decisions were diagnostics only and were not used for tuning.
+
+### Controlled experiments
+
+Added `field_extraction_experiments.py` and
+`scripts/run_field_extraction_experiments.py`. Existing v1/v2 and final output
+trees remain unchanged. Variants include strict method fallbacks, contextual
+generic aliases, compact-date word context, broad word context, and a
+field-specific combination.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_field_extraction_experiments.py
+```
+
+Actual runs processed 200 development documents with zero experiment failures
+and zero test IDs. Results are in
+`artifacts/field_extraction_experiments/comparison.json`, with separate JSONL
+outputs for every variant.
+
+Compared with the current final location-aware baseline, the field-specific
+variant measured:
+
+| Field | Baseline F1 | Experiment F1 | Baseline coverage | Experiment coverage |
+|---|---:|---:|---:|---:|
+| Invoice_number | 0.151 | 0.163 | 0.595 | 0.815 |
+| Purchase_order | 0.034 | 0.034 | 0.075 | 0.075 |
+| Invoice_date | 0.409 | 0.521 | 0.315 | 0.540 |
+| due_date | 0.435 | 0.435 | 0.030 | 0.030 |
+| amount_due | 0.425 | 0.425 | 0.165 | 0.165 |
+| total_amount | 0.076 | 0.226 | 0.135 | 0.460 |
+| total_tax_amount | 0.157 | 0.351 | 0.055 | 0.170 |
+
+The field-specific variant improved recall and F1 for four fields but also
+increased false positives. It is an experiment result, not a locked
+configuration. Blanket compact-date and broad word-context variants were not
+selected because they reduced F1 in several fields.
+
+No final test evaluation was run. Approval is required before locking a
+development configuration or touching the frozen test partition.
+
+## Milestone 19 - Targeted weak-field optimization
+
+Date: 27 December 2026
+
+The `field_specific` development experiment was retained as the comparison
+baseline. A separate targeted ranker was added for Invoice_number,
+Purchase_order, and due_date. It uses distance-aware label geometry, rejects
+date-like identifier candidates, requires same-line/right-of-label evidence
+for identifiers, and supports explicit multiword due-date labels. Existing
+v1/v2, final, and field-specific artifacts were not overwritten.
+
+The targeted weak-field variant processed all 200 development documents with
+zero failures. Location-aware results were:
+
+| Field | Baseline F1 | Targeted F1 | Baseline P/R | Targeted P/R | Baseline coverage | Targeted coverage |
+|---|---:|---:|---|---|---:|---:|
+| Invoice_number | 0.163 | 0.401 | 0.168/0.158 | 0.439/0.370 | 0.815 | 0.755 |
+| Purchase_order | 0.034 | 0.145 | 0.077/0.022 | 0.109/0.217 | 0.075 | 0.470 |
+| due_date | 0.435 | 0.435 | 1.000/0.278 | 1.000/0.278 | 0.030 | 0.030 |
+
+Due_date did not improve after adding generic-label candidates; the stricter
+explicit-label variant returned to the baseline 0.435 F1. Therefore the
+recommended development configuration is targeted ranking for Invoice_number
+and Purchase_order, while retaining the existing due_date policy. The other
+four fields retain their field-specific settings.
+
+The targeted outputs and full TP/FP/FN, document accuracy, abstention, and
+coverage metrics are under
+`artifacts/field_extraction_experiments/optimized_weak_fields/` and in
+`comparison.json`. This configuration is not locked. No test data or final
+test evaluation was accessed.
+
+## Milestone 20 - Final development configuration audit and proposal
+
+Date: 27 December 2026
+
+The existing original-final, field-specific, and optimized weak-field outputs
+were re-evaluated with the same development-only unified evaluator. The audit
+verified 200 identical development IDs for each configuration, zero test-ID
+intersection, one-to-one matching, all three evaluation modes, and the common
+0.10 PDF-space IoU threshold. Existing extraction and experiment artifacts
+were not overwritten.
+
+Command:
+
+```powershell
+uv run python scripts/audit_final_configuration.py
+```
+
+The machine-readable report is
+`artifacts/final_configuration_audit/audit_report.json`; the proposed field
+configuration and risks are in `final_configuration_proposal.md` and
+`limitations_and_risks.md`.
+
+Measured location-aware F1 for original / field-specific / targeted was:
+
+| Field | Original | Field-specific | Targeted |
+|---|---:|---:|---:|
+| Invoice_number | 0.151 | 0.163 | 0.401 |
+| Purchase_order | 0.034 | 0.034 | 0.145 |
+| Invoice_date | 0.409 | 0.521 | 0.521 |
+| due_date | 0.435 | 0.435 | 0.435 |
+| amount_due | 0.425 | 0.425 | 0.425 |
+| total_amount | 0.076 | 0.226 | 0.226 |
+| total_tax_amount | 0.157 | 0.351 | 0.351 |
+
+The proposed configuration therefore selects targeted ranking for
+Invoice_number and Purchase_order, and retains field-specific policies for
+the other five fields. All fields use abstention as the fallback. The proposal
+is not locked pending explicit approval.
+
+The audit found no duplicate selected values, but the ranked candidate JSONLs
+contain repeated same-page/same-value/overlapping proposals from multiple
+source methods: 634 duplicate groups in original-final, 1,810 in
+field-specific, and 1,451 in targeted. These alternatives do not inflate the
+selected-output TP/FP/FN counts, but must be deduplicated before review/export.
+Confidence is heuristic rather than calibrated: targeted Invoice_number and
+Purchase_order selections are saturated in the 0.90-1.00 score bin while
+empirical location accuracy is only 0.404 and 0.106. Purchase_order remains a
+high-risk, review-gated field.
+
+The audit separated candidate-generation gaps from ranking errors. For the
+targeted output, Invoice_number had 66 generated-but-not-selected-location-
+correct occurrences and 64 with no text candidate; Purchase_order had 12 and
+33 respectively. These diagnostics are subject to unresolved annotation page
+and box uncertainty.
+
+No statistical significance test was performed. No test PDFs, annotations,
+predictions, or final test evaluation were accessed. The manifest hash remains
+`0f8ccb41607c3ffa07d138540aaa0625870f1d28bbe86ae81e5803dceb4b11ca`.
+

@@ -388,3 +388,226 @@ Salesforce INV-CDIP:
 https://github.com/salesforce/inv-cdip
 
 Raw invoice PDFs are not included in this repository.
+
+## Stage 4C v2 Label Studio proposal package
+
+Generate and validate a separate, development-only 30-document review package:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_label_studio.py
+.\.venv\Scripts\python.exe scripts\validate_label_studio.py
+```
+
+The preparation uses selection seed `20261226` and a deterministic stratified
+selection over the 200 development documents. It uses only v2 proposal
+metadata for strata (page count, proposal count, confidence, and fields with
+proposals), not annotation values or test data. Selected IDs and rationale are
+recorded in `artifacts/label_studio/selected_documents.json`.
+
+All selected-document pages are rendered with PyMuPDF at 144 DPI. Existing v2
+pixel boxes are retained in metadata and scaled independently to the actual
+PNG dimensions before conversion to Label Studio percentages. Each proposal
+becomes a `rectanglelabels` result and a per-region `textarea` result sharing
+the same region ID. All seven target labels are in
+`artifacts/label_studio/labeling_config.xml`.
+
+Generated files are under `artifacts/label_studio/`:
+
+- `images/` - rendered development page PNGs only; no PDFs are copied.
+- `tasks.json` and `tasks.jsonl` - import-ready page tasks with local image
+  references and embedded v2 predictions.
+- `predictions.json` - the same non-empty predictions as a separate artifact.
+- `selected_documents.json`, `run_config.json`, `rendered_pages.json`,
+  `validation_summary.json`, `failures.jsonl`, and `reproduce.ps1`.
+
+The recorded run created 30 documents, 55 page images/tasks, 39 prediction
+objects, and 223 proposal rectangle/text region pairs, with zero failures.
+These are machine-generated proposals only; no human review has occurred.
+
+Label Studio was not installed in the project environment. After installing or
+starting it separately, serve only the generated package directory:
+
+```powershell
+$env:LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED = "true"
+$env:LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT = "C:\\Users\\divya\\Documents\\CMUL8-Invoice-AI\\artifacts\\label_studio"
+label-studio start
+```
+
+Create a project with the saved XML configuration, enable use of predictions
+to pre-label tasks, and upload `artifacts/label_studio/tasks.json`. The image
+URLs use `/data/local-files/?d=images/...`, and the document root is limited
+to the review package rather than the whole computer. See the [Label Studio
+local storage guide](https://labelstud.io/guide/storage_local) and [task format
+guide](https://labelstud.io/guide/task_format) for the local-file and
+per-region result formats.
+
+## Label Studio review evidence workflow
+
+The existing Project 1 input package is immutable. The review workflow reads
+the Label Studio Personal Access Token from `LABEL_STUDIO_API_KEY`, exchanges
+it at `/api/token/refresh/`, and uses the returned access token as a Bearer
+credential for export. Neither token is written to metadata or printed. Each
+API export is stored in a new timestamped directory under
+`artifacts/label_studio_review/`. If the API is unavailable, the downloaded
+single-task export can be preserved separately.
+
+```powershell
+# When Label Studio is reachable and the token is available:
+$env:LABEL_STUDIO_API_KEY = "<your-token>"
+.\.venv\Scripts\python.exe scripts\export_label_studio_review.py --project-id 1 --base-url http://localhost:8080
+
+# Preserve an existing download without modifying it:
+.\.venv\Scripts\python.exe scripts\preserve_label_studio_download.py "C:\Users\divya\Downloads\project-1-at-2026-12-26-19-27-caee439a.json"
+
+# Validate an immutable export and create separate derived evidence:
+.\.venv\Scripts\python.exe scripts\validate_label_studio_review.py <path-to-raw_export.json>
+
+# Generate the minimum varied human-review checklist:
+.\.venv\Scripts\python.exe scripts\generate_label_studio_review_checklist.py
+
+# Check readiness without opening test PDFs or annotations:
+.\.venv\Scripts\python.exe scripts\check_submission_readiness.py --evidence artifacts\label_studio_review\derived\human_review_export\review_evidence.jsonl --overwrite
+```
+
+`artifacts/label_studio_review/merged_review_labeling_config.xml` is the
+merged configuration artifact. It preserves the original controls and adds a
+per-region `review_decision` control with
+`accepted`, `rejected`, `corrected`, and `added` choices. It has not been
+applied automatically to Project 1 and does not alter the original
+configuration or input files. The evidence validator records explicit
+decisions only. Missing annotations and missing decisions remain `unreviewed`,
+never rejected. See `DATA_CONTRACTS.md` for the raw-export, evidence,
+final-output, and evaluation contracts.
+
+The merged XML was accepted by the installed Label Studio 1.23.2
+`validate_label_config` parser. To apply it safely, first preserve a current
+Project 1 export, then open Project 1 in Label Studio, go to Settings →
+Labeling Interface, replace the interface XML with the contents of the merged
+file, and save the project. Do not delete or re-import tasks. Existing region
+IDs, rectangles, labels, and text controls remain in the project; reviewers
+set the new decision per region going forward. Re-open an existing task to
+verify the old predictions/annotations, then export and validate again.
+
+Observed local state: the recovered download contains one development task
+(`fydc0210`), one annotation, five reviewed regions, and zero explicit review
+decisions. Therefore no human acceptance, rejection, correction, addition, or
+final test evaluation is claimed. The readiness report records this as blocked.
+
+For the saved Project 1 human-review export, regenerate derived evidence with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_label_studio_review.py artifacts\label_studio\human_review_export.json
+.\.venv\Scripts\python.exe scripts\check_submission_readiness.py --evidence artifacts\label_studio_review\derived\human_review_export\review_evidence.jsonl --overwrite
+```
+
+The current export produces eight explicit decisions: 3 accepted, 3 rejected,
+1 corrected, and 1 added. Readiness remains false because frozen test
+evaluation has not been run.
+
+## Final development pipeline (development split only)
+
+The final implementation is separate from Stage 4C v1/v2. It consumes the
+existing development word output and v1/v2 candidate generators, then applies
+field-specific strict aliases, candidate validation, ranking, deduplication,
+and explicit abstention. It does not use annotations or human-review decisions
+for inference. The eight reviewed decisions are retained only for diagnostics
+and regression context.
+
+The unified evaluator uses one-to-one matching for all methods and reports
+text-only, page-aware, and location-aware modes. Page/location modes exclude
+annotation occurrences whose page or box remains unresolved from the scorable
+FN denominator; this is reported explicitly and is not treated as evidence of
+field absence. The location IoU threshold is 0.10. Candidate coverage is
+reported over all 200 development documents and over documents annotated for
+each field.
+
+Reproduce the development run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_final_development_extraction.py
+.\.venv\Scripts\python.exe scripts\run_unified_evaluation.py
+.\.venv\Scripts\python.exe scripts\analyze_final_development.py
+```
+
+Outputs are isolated under `artifacts/final_extraction_development/`:
+
+- `development_fields.jsonl` - one final record per development document;
+- `development_candidates.jsonl` - supported ranked candidates and alternatives;
+- `run_summary.json`, `run_config.json`, and `failures.jsonl`;
+- `unified_evaluation.json` - v1, v2, and final comparisons under the same
+  one-to-one evaluator;
+- `failure_analysis.json` - abstention reasons, examples, and review-decision
+  diagnostics.
+
+Actual run: 200/200 documents, 330 pages, 0 failed documents, and 0 test IDs
+processed. The final pipeline selected 119 Invoice_number, 15 Purchase_order,
+63 Invoice_date, 6 due_date, 33 amount_due, 27 total_amount, and 11
+total_tax_amount values; all other field/document decisions were explicit
+abstentions. The measured metrics are in `unified_evaluation.json`; no
+improvement over v1/v2 is claimed without a field-by-field comparison under
+the same metric mode.
+
+This milestone stops before frozen test evaluation. Test metrics must only be
+generated after the development configuration is explicitly approved.
+
+## Controlled extraction-quality experiments
+
+The diagnostic and experiment workflow is development-only and preserves the
+current final pipeline outputs. Run it with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_field_extraction_experiments.py
+```
+
+Results are written to `artifacts/field_extraction_experiments/`. The runner
+uses the unified one-to-one evaluator and compares method fallbacks,
+context-qualified generic aliases, compact-date word context, a broad
+word-context variant, and a field-specific combination. Generic aliases are
+accepted only with same-line and right-of-label evidence; unlabeled regex
+values remain abstentions.
+
+On the development set, the field-specific experiment improved location-aware
+F1 for Invoice_number (0.151 to 0.163), Invoice_date (0.409 to 0.521),
+total_amount (0.076 to 0.226), and total_tax_amount (0.157 to 0.351), while
+retaining the baseline final policy for Purchase_order, due_date, and
+amount_due. These are controlled development measurements, not a locked
+configuration. The broad word-context variant and blanket compact-date
+variant increased coverage but introduced enough false positives to reduce
+F1 for several fields.
+
+The eight human-review decisions remain diagnostics/regression evidence only;
+they were not used to generate or tune candidates. No frozen test data was
+accessed or evaluated.
+
+The targeted weak-field round added distance-aware identifier ranking,
+date-like identifier rejection, same-line/right-of-label requirements, and
+explicit multiword due-date labels. It raised Invoice_number F1 to 0.401 and
+Purchase_order F1 to 0.145. It did not improve due_date beyond the existing
+0.435 F1, so due_date remains on the prior conservative policy. Outputs are
+preserved under `artifacts/field_extraction_experiments/optimized_weak_fields/`
+and are not adopted by the final pipeline.
+
+## Final configuration audit (proposal only)
+
+Re-evaluate the existing original-final, field-specific, and targeted outputs
+with identical development-only rules:
+
+```powershell
+uv run python scripts/audit_final_configuration.py
+```
+
+The audit writes `artifacts/final_configuration_audit/audit_report.json`,
+`final_configuration_proposal.md`, and `limitations_and_risks.md`. It verifies
+that all three inputs contain the same 200 development IDs, reports
+text/page/location metrics, checks candidate duplicate groups, separates
+generated-but-misranked values from values never generated, and reports
+heuristic confidence saturation. The proposed configuration uses targeted
+ranking for `Invoice_number` and `Purchase_order`, and field-specific policies
+for the other five fields, with explicit abstention as fallback. It is not
+locked and has not been evaluated on the frozen test set.
+
+The audit found no duplicate selected values per document-field, but did find
+repeated overlapping alternatives in candidate JSONLs from multiple source
+methods. Those are a review/export risk and must be deduplicated before any
+production or Label Studio proposal use. The eight human-review decisions
+remain diagnostics only.
